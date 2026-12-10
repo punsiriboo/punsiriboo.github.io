@@ -1029,3 +1029,10 @@ ion-card-content {
 .entry-activity-date {
   display: block;
 }
+#div-my-activity img.activity-cover {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #f4f4f4;
+  border-radius: 6px;
+}

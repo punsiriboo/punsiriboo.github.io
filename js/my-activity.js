@@ -1,5 +1,322 @@
+// Embed helpers for activity media
+const activityImg = (src, alt) => `<img class='activity-cover' src='${src}' alt='${alt || 'img'}' loading='lazy'>`;
+const activityYoutube = (id) => `<iframe width='560' height='315' src='https://www.youtube.com/embed/${id}' title='YouTube video player' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share' referrerpolicy='strict-origin-when-cross-origin' allowfullscreen></iframe>`;
+const activitySpeakerdeck = (id, title) => `<iframe class='speakerdeck-iframe' frameborder='0' src='https://speakerdeck.com/player/${id}' title='${title}' allowfullscreen='true' style='border: 0px; background: padding-box padding-box rgba(0, 0, 0, 0.1); margin: 0px; padding: 0px; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 40px; width: 100%; height: auto; aspect-ratio: 560 / 315;' data-ratio='1.7777777777777777'></iframe>`;
+const GDG_IMG = 'https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2.0,f_auto,g_center,h_1080,q_100,w_1080/v1/gcs/platform-data-goog/events/';
+const FALLBACK_IMG = 'images/thumnail.png';
+
 // Activity Data
 const activities = [
+    {
+        title: '[GDG DevFest Vientiane 2026] - From Prompt to Production: Build, Evaluate, and Deploy AI Agents with Google Agents CLI',
+        date: '5 Dec 2026',
+        description:
+            'Showed how <b>Google Agents CLI</b> brings agent scaffolding, development, testing, evaluation, and deployment into one command-line workflow. Combined with the <b>Agent Development Kit (ADK)</b> and AI coding assistants such as <b>Antigravity</b>, Claude Code, or Codex, the live demo turned natural-language requirements into a tested, evaluated, and deployable AI agent (~200 attendees, Vientiane, Laos).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-vientiane-presents-devfest-vientiane-2026/' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'blob_gWvg0bH', 'DevFest Vientiane 2026'),
+    },
+    {
+        title: '[GDG DevFest Bangkok 2026] - Workshop: Build On-Device AI Demos with MediaPipe and Google AI Studio',
+        date: '14 Nov 2026',
+        description:
+            'Hands-on workshop on <b>MediaPipe</b>, Google\'s ready-made AI tasks that run on the user\'s own device across Web, Android, iOS, Python and Flutter: fast, private, offline and with no server cost. Covered 22 tasks across Text, Audio, Decision, Retrieval and Vision with live browser demos, the Model → Task API → Result pattern in JavaScript and Python, then participants built and published an app with prompts in <b>Google AI Studio</b> in a 15-minute Build Challenge (100 trained).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-cloud-bangkok-presents-devfest-bangkok-2026/cohost-gdg-cloud-bangkok/' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'blob_gio3DOC', 'DevFest Bangkok 2026'),
+    },
+    {
+        title: '[GDG DevFest Shanghai 2026] - Connect, Remember, Personalize: Building AI Agents with ADK and Memory Bank',
+        date: '7 Nov 2026',
+        description:
+            'Explored how to build stateful AI agents with long-term memory using <b>ADK and Memory Bank</b>, so agents can retain and retrieve relevant information across sessions and give more personalized answers without an ever-growing conversation history. The live demo walked through the architecture of an agent with persistent memory and how memories are created, retrieved, and integrated into the agent workflow (~300 attendees, Shanghai, China).',
+        links: [
+            { text: 'Event Link', href: 'https://www.gdgdevfestshanghai.com/' },
+        ],
+        embedResource: activityImg('https://www.gdgdevfestshanghai.com/og.png', 'GDG DevFest Shanghai 2026'),
+    },
+    {
+        title: '[GDG Chengdu 2026] - Workshop: Building Open-Source AI Agents with Google Gemma and ADK',
+        date: '1 Nov 2026',
+        description:
+            'Hands-on workshop on building AI agents with <b>Google Gemma</b> and the <b>Agent Development Kit (ADK)</b>: running Gemma locally, connecting it to ADK, and extending the agent with custom tools and <b>Model Context Protocol (MCP)</b> so an open model becomes a practical agent that works with external systems (60 trained, Chengdu, China).',
+        links: [
+            { text: 'Event Link', href: 'https://mp.weixin.qq.com/s/RE7HRiOWdzh4t4lAiq2w7Q' },
+        ],
+        embedResource: activityImg(FALLBACK_IMG, 'Building Open-Source AI Agents with Gemma and ADK'),
+    },
+    {
+        title: '[Phitsanulok Workshop 2026] - Vibe Code with Gemini in Google AI Studio',
+        date: '5 Sep 2026',
+        description:
+            'Workshop on turning ideas into working applications with natural-language prompts using <b>Gemini in Google AI Studio</b>: rapid prototyping and iteration without getting stuck in traditional coding workflows (100 trained, Phitsanulok, Thailand).',
+        links: [
+            { text: 'Facebook Post', href: 'https://www.facebook.com/share/p/14oTJnStSoi/' },
+        ],
+        embedResource: activityImg(FALLBACK_IMG, 'Vibe Code with Gemini in Google AI Studio'),
+    },
+    {
+        title: '[Google Cloud Next Extended Bangkok \'26] - Workshop: Building ADK Agents with Skills',
+        date: '19 Jul 2026',
+        description:
+            'Showed how <b>ADK Skills</b> help developers build modular, efficient, production-ready agents by loading capabilities only when needed. Covered how Skills reduce context overhead, improve agent performance, and make expertise reusable across agents, with Skill design patterns and integration with external tools (100 trained).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-cloud-bangkok-presents-google-cloud-next-extended-bangkok-26/' },
+            { text: 'Reference', href: 'https://developers.googleblog.com/developers-guide-to-building-adk-agents-with-skills/' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'blob_4ihXxQr', 'Google Cloud Next Extended Bangkok 26'),
+    },
+    {
+        title: '[LINE Developers Thailand Workshop] - Vibe Coding a LINE MINI App using Google AI Studio',
+        date: '12 Jun 2026',
+        description:
+            'Workshop on turning an existing website into a <b>LINE MINI App</b> by "vibe coding" with <b>Google AI Studio</b>: integrating LIFF and LINE Login, reading the LINE user profile, supporting both the LINE app and external browsers, using Share Target Picker and chat integration, and connecting the MINI App to a LINE Official Account chatbot (35 trained).',
+        links: [
+            { text: 'Facebook Post', href: 'https://www.facebook.com/LINEDEVTH/photos/free-workshop-%EF%B8%8F-build-your-first-line-mini-app-for-business%E0%B8%A1%E0%B8%B2%E0%B8%AE%E0%B8%B0-workshop-1-%E0%B8%A7%E0%B8%B1%E0%B8%99-%E0%B8%97/1461909239308844/' },
+        ],
+        embedResource: activityImg(FALLBACK_IMG, 'Vibe Coding LINE MINI App using Google AI Studio'),
+    },
+    {
+        title: '[Agent Camp Bangkok 2026] - Building Open-Source AI Agents with Google Gemma and ADK',
+        date: '16 May 2026',
+        description:
+            'Demonstrated an open-model approach to AI agents with <b>Google Gemma</b> and the <b>Agent Development Kit (ADK)</b>, for flexibility, cost control, privacy, and deployment independence. The live demo ran <b>Ollama</b> to serve <b>Gemma 4</b> locally, with <b>LiteLLM</b> as an AI gateway connected to ADK for unified model access and orchestration.',
+        links: [
+            { text: 'Event Link', href: 'https://agentcamp-bangkok-2026.sessionize.com/' },
+        ],
+        embedResource: activityImg('https://agentcamp-bangkok-2026.sessionize.com/image/43c1-384o384o2-sQH1d81zrGwC8FsAHHJTUo.png', 'Agent Camp Bangkok 2026'),
+    },
+    {
+        title: '[Build with AI 2026 Da Nang] - Workshop: Vibe Code with Gemini in Google AI Studio',
+        date: '4 Apr 2026',
+        description:
+            'Hands-on workshop where participants built "Snake & Beats", a retro Snake game with a music player, using <b>Gemini in Google AI Studio</b> to generate a single-file React app with a neon look, then versioned it and deployed it to <b>Cloud Run</b> (80 trained, Da Nang, Vietnam).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-cloud-da-nang-presents-build-with-ai-2026-create-impact-day-2/' },
+            { text: 'Codelab', href: 'https://codelabs.developers.google.com/vibe-code-with-gemini-in-aistudio' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'forums/events/forums/events/blob_lK7NhZi_qM02mlb', 'Build with AI 2026 Da Nang'),
+    },
+    {
+        title: '[BKK.JS #24] - Build AI Agents with Agent Development Kit (ADK) and Gemini using JavaScript',
+        date: '25 Mar 2026',
+        description:
+            'Introduced building an AI agent in <b>JavaScript</b> with the <b>Agent Development Kit (ADK)</b> and <b>Gemini 2.5 Flash</b>: bootstrapping a project with the ADK CLI, running and testing it locally in the web UI, then extending it with <b>Google Search</b> for real-time information and <b>MCP</b> tools for external systems such as Airbnb (~80 attendees).',
+        links: [
+            { text: 'Event Link', href: 'https://www.eventpop.me/e/139651/bkkjs24' },
+        ],
+        embedResource: activityImg('https://p-u.popcdn.net/event_details/covers/000/139/651/og_cover/4967cbf7ae47a9e0c68aa1c63fa8467b1d3b3230.png', 'BKK.JS #24'),
+    },
+    {
+        title: '[Build with AI Bangkok 2026] - Workshop: Getting Started with MCP, ADK and A2A',
+        date: '22 Mar 2026',
+        description:
+            'Codelab on building a production-ready AI agent with Google\'s agent stack: a Currency Conversion Agent that uses an <b>MCP</b> server (deployed to <b>Cloud Run</b>) for exchange rates, built with <b>ADK</b>, then wrapped as an <b>A2A</b> server so other agents can call it, and tested with an A2A client (157 trained).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-bangkok-presents-build-with-ai-bangkok-2026/' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'blob_o3IC4RX', 'Build with AI Bangkok 2026'),
+    },
+    {
+        title: '[GDG on Campus Chulalongkorn University - GSoC x Build with AI] - Vibe Code with Gemini in Google AI Studio',
+        date: '11 Mar 2026',
+        description:
+            'Codelab where participants built the "Snake & Beats" web app with the <b>Build mode in Google AI Studio</b> from a single prompt, refined it with system instructions, saved it to <b>GitHub</b> straight from AI Studio, and deployed it to <b>Cloud Run</b> with one click (112 trained).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-on-campus-chulalongkorn-university-bangkok-thailand-presents-google-summer-of-code-x-build-with-ai-info-session/cohost-gdg-on-campus-chulalongkorn-university-bangkok-thailand/' },
+            { text: 'Codelab', href: 'https://codelabs.developers.google.com/vibe-code-with-gemini-in-aistudio' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'Info%20Session%20%281%29_r2x7pMi.png', 'GSoC x Build with AI'),
+    },
+    {
+        title: '"Balancing Community Impact and Motherhood" - A Journey in Women in Tech',
+        date: '8 Mar 2026',
+        description:
+            'Shared my journey balancing roles as a <b>Google Developer Expert in AI</b>, LINE API Expert, Data Engineer Lead, and mother. Drawing on speaking at events across Thailand, Malaysia, Indonesia, and the Philippines, the talk covered managing community expectations and regional travel, and why meaningful contribution is about doing the right things at the right time rather than everything at once.',
+        links: [
+            { text: 'Event Link', href: 'https://eventyay.com/e/88882f3e' },
+        ],
+        embedResource: activityImg('https://eventyay.com/media/pub/ev/88882f3e/img/fd95fa20-971c-4232-8703-1638ba4b292c_f3855d78.png', 'Balancing Community Impact and Motherhood'),
+    },
+    {
+        title: '[GDG Bangkok Get Ready & Connect] - Panel: Accelerate Impact with Agentic AI',
+        date: '11 Feb 2026',
+        description:
+            'Panel on how <b>Agentic AI</b> fits into the developer life cycle, from plan, code, and build to test, release, deploy, monitor, and operate, and how teams can deliver faster with <b>Gemini, NotebookLM, and ADK</b>. Discussed how ADK standardizes agent design, tool integration, and execution flow for safer, more scalable agent development.',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-bangkok-presents-gdg-bangkok-get-ready-amp-connect/' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'blob_fQaLYHL', 'GDG Bangkok Get Ready and Connect'),
+    },
+    {
+        title: '[DevFest Cloud Jakarta 2025] - Unlocking the Power of AI Agents in ADK with MCP Toolset',
+        date: '22 Nov 2025',
+        description:
+            'Showed how to build action-driven AI agents with the <b>Agent Development Kit (ADK)</b> and the <b>Model Context Protocol (MCP) Toolset</b>, and how different kinds of tools, from data and messaging to workflows and sub-agents, let agents connect to real systems, execute tasks, and deliver business impact beyond simple chat (~450 attendees, Jakarta, Indonesia).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-cloud-jakarta-presents-devfest-cloud-jakarta-2025-1/' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'blob_Kj7VJch', 'DevFest Cloud Jakarta 2025'),
+    },
+    {
+        title: '[Workshop] - Agent Development Kit (ADK) x MCP x A2A',
+        date: '20 Sep 2025',
+        description:
+            'Hands-on workshop on building AI agents with <b>ADK</b> (model, goal, instruction, tools), connecting third-party services such as Airbnb and the LINE Bot MCP Server through <b>MCP tools</b> without extra code, designing <b>multi-agent</b> systems for scalability and delegation, and letting agents collaborate across systems with the <b>A2A protocol</b> (30 trained).',
+        links: [
+            { text: 'Speakerdeck', href: 'https://speakerdeck.com/punsiriboo/agent-development-kit-adk-x-mcp-x-a2a' },
+        ],
+        embedResource: activitySpeakerdeck('277fc810fcfe4f66a1c29bdbe51e96fc', 'Agent Development Kit (ADK) x MCP x A2A'),
+    },
+    {
+        title: 'Unlocking the Power of AI Agents with ADK and LINE Bot MCP Server',
+        date: '13 Sep 2025',
+        description:
+            'Presented the <b>Campaign Manager Agent</b>, which lets businesses create and run campaigns on LINE Official Accounts through conversation. It is built on the <b>Agent Development Kit (ADK)</b>, uses <b>Gemini</b> both as the LLM and to generate campaign visuals, and uses the <b>LINE Bot MCP Server</b> as the toolset that connects the agent to LINE features (~1.2K attendees).',
+        links: [
+            { text: 'Facebook Post', href: 'https://www.facebook.com/share/p/14MhhHL9zcY/' },
+        ],
+        embedResource: activityImg(FALLBACK_IMG, 'ADK and LINE Bot MCP Server'),
+    },
+    {
+        title: '[LIVE-KUB-AAN EP.3] - Build a Travel Agent using MCP Toolbox for Databases and ADK',
+        date: '28 Jul 2025',
+        description:
+            'Online live session building a travel agent with <b>MCP Toolbox for Databases</b> and the <b>Agent Development Kit (ADK)</b>, so the agent can query a real database to answer travel questions.',
+        links: [
+            { text: 'YouTube Live', href: 'https://www.youtube.com/live/XsqD_H7lFcM' },
+        ],
+        embedResource: activityYoutube('XsqD_H7lFcM'),
+    },
+    {
+        title: '[Google I/O Extended Manila 2025] - Build a Travel Agent using MCP Toolbox for Databases and Agent Development Kit (ADK)',
+        date: '26 Jul 2025',
+        description:
+            'Guided attendees through building an intelligent travel agent with <b>MCP Toolbox for Databases</b> and the <b>Agent Development Kit (ADK)</b>, covering core agent concepts (beliefs, goals, and actions), designing agents that reason, plan, and respond, and connecting agents to real databases for dynamic travel data (~200 attendees, Manila, Philippines).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-manila-presents-google-io-extended-manila-2025/' },
+            { text: 'Codelab', href: 'https://codelabs.developers.google.com/travel-agent-mcp-toolbox-adk' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'blob_yB9J4r2', 'Google I/O Extended Manila 2025'),
+    },
+    {
+        title: '[AI Agent Jetpack] - Workshop: Build AI Agent with Agent Development Kit',
+        date: '19 Jul 2025',
+        description:
+            'Hands-on workshop on the <b>Agent Development Kit (ADK)</b>, Google\'s framework for building and deploying AI agents, including built-in memory session management for multi-agent systems. The pre-workshop session covered basic Python, the <b>LINE Messaging API</b>, and connecting LINE with <b>Gemini</b> (32 trained).',
+        links: [
+            { text: 'Facebook Event', href: 'https://www.facebook.com/events/2893465410854806/' },
+            { text: 'GitHub', href: 'https://github.com/punsiriboo/ai-agent-jetpack' },
+            { text: 'YouTube', href: 'https://www.youtube.com/watch?v=G6C5lRB54UQ' },
+        ],
+        embedResource: activityYoutube('G6C5lRB54UQ'),
+    },
+    {
+        title: '[Build with AI Vientiane 2025] - Building Multimodal RAG with Gemini in Vertex AI',
+        date: '31 May 2025',
+        description:
+            'Code-along session using the <b>Gemini API in Vertex AI</b> to build a <b>Multimodal Retrieval-Augmented Generation (RAG)</b> system that retrieves document information by text and image, plus an introduction to <b>Vertex AI Search</b> for faster, more scalable AI apps (~100 attendees, Vientiane, Laos).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-vientiane-presents-build-with-ai-vientiane-2025/' },
+            { text: 'Lab', href: 'https://www.cloudskillsboost.google/course_templates/981/labs/514649' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'BWAI25-EventThumb-01_1DnsboF.png', 'Build with AI Vientiane 2025'),
+    },
+    {
+        title: '[Build with AI - UPM 2025] - Exploring 2D Spatial Understanding with Gemini 2.0',
+        date: '24 May 2025',
+        description:
+            'Hands-on workshop on <b>Gemini 2.0</b> 2D spatial understanding: using Gemini\'s multimodal intelligence to interpret and reason over 2D visual data such as bounding boxes, layouts, and schematics (~100 attendees, Universiti Putra Malaysia).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-on-campus-universiti-putra-malaysia-selangor-malaysia-presents-build-with-ai-upm/' },
+            { text: 'Lab', href: 'https://github.com/google-gemini/cookbook/blob/55b346f9c7b843853982e28e95ce1b8c701e05e1/quickstarts/Spatial_understanding.ipynb' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'BWAI25_Badges-Participant_wMiAKjC.png', 'Build with AI UPM 2025'),
+    },
+    {
+        title: '[Workshop] - Building AI Chatbot with Gemini x LINE Messaging API',
+        date: '4 May 2025',
+        description:
+            'Workshop on building an AI chatbot that connects the <b>LINE Messaging API</b> to <b>Gemini</b>: setting up a LINE bot, connecting it to the Gemini API, and using Gemini\'s <b>multimodal</b> capabilities so the bot can answer questions and understand text, images, and PDF files (45 trained).',
+        links: [
+            { text: 'Facebook Event', href: 'https://www.facebook.com/events/660260213641259' },
+        ],
+        embedResource: activityImg(FALLBACK_IMG, 'Building AI Chatbot with Gemini x LINE Messaging API'),
+    },
+    {
+        title: '[GDG Cloud KL Build with AI 2025] - Codelab: 2D Spatial Understanding with Gemini 2.0',
+        date: '26 Apr 2025',
+        description:
+            'Hands-on codelab on <b>Gemini 2.0</b> 2D spatial understanding: interpreting and reasoning over bounding boxes, layouts, and schematics with Gemini\'s multimodal intelligence in <b>AI Studio</b> and <b>Colab</b> (~100 attendees, Kuala Lumpur, Malaysia).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-cloud-kl-presents-gdg-cloud-kl-build-with-ai-session-1/' },
+            { text: 'Lab', href: 'https://github.com/google-gemini/cookbook/blob/55b346f9c7b843853982e28e95ce1b8c701e05e1/quickstarts/Spatial_understanding.ipynb' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'BWAI25%20POSTER_aD294U8.jpg', 'GDG Cloud KL Build with AI 2025'),
+    },
+    {
+        title: '[Build with AI 2025 - UTM Johor Bahru] - Building Multimodal RAG using the Gemini API in Vertex AI',
+        date: '16 Apr 2025',
+        description:
+            'Code-along session using the <b>Gemini API in Vertex AI</b> to implement a <b>Multimodal Retrieval-Augmented Generation (RAG)</b> system for document information retrieval, covering multimodal AI and RAG architecture (~200 attendees, Universiti Teknologi Malaysia).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-on-campus-universiti-teknologi-malaysia-johor-bahru-malaysia-presents-build-with-ai-2025/' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'Copy%20of%20BWAI25-EventThumb-01_err37Iq.png', 'Build with AI 2025 UTM'),
+    },
+    {
+        title: '[DataTH Live] - Building AI Agents with Gemini & LINE Messaging API',
+        date: '5 Apr 2025',
+        description:
+            'Live session building an AI agent with <b>Gemini and the LINE Messaging API</b>, from AI fundamentals to multi-agent systems. Demos covered creating a LINE Official Account with the LINE Bot SDK for Python, connecting <b>Gemini + Vertex AI Search</b> for RAG, and building multi-agent LINE bots with <b>Conversational Agents</b>.',
+        links: [
+            { text: 'Event Link', href: 'https://pages.datath.com/r2genai' },
+        ],
+        embedResource: activityImg(FALLBACK_IMG, 'Building AI Agents with Gemini and LINE Messaging API'),
+    },
+    {
+        title: '[LINE DEV Meetup #6] - Agentic AI with LINE and Conversational Agents',
+        date: '20 Mar 2025',
+        description:
+            'Covered the landscape of <b>Agentic AI</b> compared with traditional and generative AI, Gemini\'s capabilities for building agents, and agentic tools such as <b>CrewAI with Gemini</b> and <b>Conversational Agents (Dialogflow CX)</b>, integrated with LINE to create a multi-agent chatbot (~100 attendees).',
+        links: [
+            { text: 'Facebook Post', href: 'https://www.facebook.com/share/p/193o5vAAEm/' },
+        ],
+        embedResource: activityImg(FALLBACK_IMG, 'LINE DEV Meetup #6'),
+    },
+    {
+        title: '[ChaiyoGCP Season 5 - Online Code Along Session] - Build Real World AI Applications with Gemini and Imagen',
+        date: '18 Mar 2025',
+        description:
+            'Hosted two hands-on labs in the #ChaiyoGCP Google Cloud Study Jam: building an image recognition app with <b>Gemini on Vertex AI</b> to generate rich image descriptions, and an image generator app with <b>Imagen 3 on Vertex AI</b> to create high-quality images from text prompts.',
+        links: [
+            { text: 'YouTube Live', href: 'https://www.youtube.com/live/WHZc0bTpFlU' },
+            { text: 'Lab', href: 'https://www.cloudskillsboost.google/course_templates/981/labs/514648' },
+        ],
+        embedResource: activityYoutube('WHZc0bTpFlU'),
+    },
+    {
+        title: '[Thai National Telecom] - AI Hackathon 2025: LINE Chatbot with Gemini',
+        date: '3 Mar 2025',
+        description:
+            'Internal workshop for National Telecom employees on <b>AI Agents and Prompt Engineering</b>, using Gemini, ChatGPT, and Claude together with <b>NotebookLM</b> and <b>Google AI Studio</b>, and integrating <b>Gemini with the LINE Messaging API</b> to build a conversational agent (30 trained).',
+        links: [
+            { text: 'Speakerdeck', href: 'https://speakerdeck.com/punsiriboo/ai-star-dea-thai-national-telecom-ai-hackathon-2025-line-chatbot-with-gemini' },
+        ],
+        embedResource: activitySpeakerdeck('3adaa14dbfa94f878573f57424f84a04', 'Thai National Telecom AI Hackathon 2025'),
+    },
+    {
+        title: '[GDG on Campus KMITL - Google Cloud Odyssey] - Gemini & Vertex AI: Revolutionizing Search with Generative AI',
+        date: '1 Mar 2025',
+        description:
+            'Showed how <b>Vertex AI and Gemini</b> power <b>Retrieval-Augmented Generation (RAG)</b> for search with a LINE chatbot. The demo covered search with GenAI tools such as <b>NotebookLM</b>, semantic search with <b>Vertex AI Search</b>, and image-based product search with Gemini image understanding (~80 attendees).',
+        links: [
+            { text: 'Event Link', href: 'https://gdg.community.dev/events/details/google-gdg-on-campus-king-mongkuts-institute-of-technology-ladkrabang-bangkok-thailand-presents-google-cloud-odyssey-into-the-gemini-amp-infrastructure/' },
+        ],
+        embedResource: activityImg(GDG_IMG + 'Add_a_heading_1%20%281%29_v9P55fC.png', 'Google Cloud Odyssey KMITL'),
+    },
     {
         title: '[Data เบ็ดเตล็ด (965 followers) and DataHungry (5.1 K followers)] Data & AI Bootcamp 2024',
         date: '31 Nov - 1 Dec 2024',
@@ -197,7 +514,7 @@ if (container) {
 
         const divSlide = document.createElement('div');
         divSlide.classList.add('col-sm-5');
-        divSlide.innerHTML = activity.embedResource;
+        divSlide.innerHTML = activity.embedResource || activityImg(FALLBACK_IMG, activity.title);
 
         const divContent = document.createElement('div');
         divContent.classList.add('col-sm-7');

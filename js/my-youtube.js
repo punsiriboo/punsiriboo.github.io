@@ -1,6 +1,26 @@
 
 const youtube_data = [
     {
+        link: "https://www.youtube.com/live/XsqD_H7lFcM",
+        imgSrc: "https://i.ytimg.com/vi/XsqD_H7lFcM/hqdefault.jpg",
+        title: "[LIVE-KUB-AAN EP.3] Build a Travel Agent using MCP Toolbox for Databases and ADK",
+    },
+    {
+        link: "https://www.youtube.com/watch?v=G6C5lRB54UQ",
+        imgSrc: "https://i.ytimg.com/vi/G6C5lRB54UQ/hqdefault.jpg",
+        title: "AI Agent Jetpack Workshop - Basic Python / LINE Messaging API / LINE x Gemini",
+    },
+    {
+        link: "https://youtu.be/bKpwtJAu1gg",
+        imgSrc: "https://i.ytimg.com/vi/bKpwtJAu1gg/hqdefault.jpg",
+        title: "LINE Messaging API x Gemini in Python",
+    },
+    {
+        link: "https://www.youtube.com/live/WHZc0bTpFlU",
+        imgSrc: "https://i.ytimg.com/vi/WHZc0bTpFlU/hqdefault.jpg",
+        title: "ChaiyoGCP Season 5 - Code Along Session 02",
+    },
+    {
         link: "https://www.youtube.com/watch?v=Saw5M6UuSzg&t=797s",
         imgSrc: "https://i.ytimg.com/vi/Saw5M6UuSzg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAjw4g4E4c6DBaS8yD7Yt3L_acAqw",
         title: "[LINE DEV CONF 2024] The Future of LINE Retail Chatbot using Gemini AI",

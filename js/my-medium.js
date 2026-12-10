@@ -1,6 +1,46 @@
 
 const articles_data = [
     {
+        link: "https://medium.com/@punsiriboonyakiat/gemini-decisions-api-%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD-ai-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87-generate-%E0%B8%81%E0%B9%87%E0%B8%95%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%84%E0%B8%94%E0%B9%89-bfc36f751674",
+        imgSrc: "https://cdn-images-1.medium.com/max/1024/1*65n097QYSDiLKUY47cWuiA.png",
+        title: "Gemini Decisions API: เมื่อ AI ไม่ต้อง Generate ก็ตัดสินใจได้",
+    },
+    {
+        link: "https://punsiriboonyakiat.medium.com/p/9e2b110c0775",
+        imgSrc: "https://cdn-images-1.medium.com/max/1024/1*RefXSXveCI57iRFG0nAejA.png",
+        title: "EmbeddingGemma 2: Local Multimodal Embedding ที่เข้าใจทั้งข้อความ ภาพ เสียง และวิดีโอ",
+    },
+    {
+        link: "https://medium.com/linedevth/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-line-ai-chatbot-%E0%B9%81%E0%B8%9A%E0%B8%9A-hybrid-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-jev-%E0%B9%81%E0%B8%A5%E0%B8%B0-google-adk-b37d08255990",
+        imgSrc: "https://cdn-images-1.medium.com/max/1024/1*5Qik2hYBEfDb0tERzyTf3A.png",
+        title: "สร้าง LINE AI Chatbot แบบ Hybrid ด้วย Jev และ Google ADK",
+    },
+    {
+        link: "https://medium.com/@punsiriboonyakiat/%E0%B9%83%E0%B8%8A%E0%B9%89-ai-%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%A2%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-ai-agent-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-google-cloud-agents-cli-b58003223fd1",
+        imgSrc: "https://cdn-images-1.medium.com/max/1024/1*m-PYAllhvBswBsJS790haQ.png",
+        title: "ใช้ AI ช่วยสร้าง AI Agent ด้วย Google Cloud Agents CLI",
+    },
+    {
+        link: "https://medium.com/@punsiriboonyakiat/bigquery-ai-%E0%B9%83%E0%B8%8A%E0%B9%89-generative-ai-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%87%E0%B9%88%E0%B8%B2%E0%B8%A2-%E0%B9%86-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-sql-65bd501a09d2",
+        imgSrc: "https://cdn-images-1.medium.com/max/1024/1*MuNed9fv6tK6eaEcKFByWQ.png",
+        title: "BigQuery AI: ใช้ Generative AI ได้ง่าย ๆ ด้วย SQL",
+    },
+    {
+        link: "https://medium.com/@punsiriboonyakiat/host-n8n-%E0%B8%9A%E0%B8%99-google-cloud-run-bangkok-region-6d2af186a1b4",
+        imgSrc: "https://cdn-images-1.medium.com/max/1024/1*4X5I6enLVyoEjEQ6pxuSqw.png",
+        title: "Host n8n บน Google Cloud Run — Bangkok Region",
+    },
+    {
+        link: "https://punsiriboonyakiat.medium.com/%E0%B8%AB%E0%B8%A1%E0%B8%94%E0%B8%9B%E0%B8%B1%E0%B8%8D%E0%B8%AB%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%81%E0%B8%B4%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-ai-%E0%B9%80%E0%B8%9B%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-gemini-grouding-search-vertex-ai-d4b29a02aabe",
+        imgSrc: "https://miro.medium.com/v2/resize:fit:1200/1*D6q8y5HvCBCqQrmra4nuTg.png",
+        title: "หมดปัญหาการจัดซื้อเกินราคาด้วย AI — เปรียบเทียบราคาสินค้าด้วย Gemini Grounding Search + Vertex AI Search บน LINE Chatbot",
+    },
+    {
+        link: "https://medium.com/@punsiriboonyakiat/model-context-protocol-mcp-x-gemini-%E0%B8%AD%E0%B8%98%E0%B8%B4%E0%B8%9A%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B8%87%E0%B8%B2%E0%B8%99-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94%E0%B9%81%E0%B8%9A%E0%B8%9A-deep-dive-15a042545506",
+        imgSrc: "https://miro.medium.com/v2/resize:fit:1200/1*nM5IWNpFTFhDWpKlHmNJ2Q.png",
+        title: "Model Context Protocol (MCP) x Gemini: อธิบายการทำงาน พร้อมตัวอย่างโค้ดแบบ Deep-Dive",
+    },
+    {
         link: "https://medium.com/linedevth/line-messaging-api-xvertex-ai-search-%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A-search-engine-%E0%B8%A1%E0%B8%B2%E0%B9%84%E0%B8%A7%E0%B9%89%E0%B8%9A%E0%B8%99-line-chatbot-6777c3d7746f",
         imgSrc: "https://miro.medium.com/v2/resize:fit:2000/format:webp/1*gMzJtFTwvmqCywHrhwDR6w.png",
         title: "LINE Messaging API x Vertex AI Search: ยกระบบ Search Engine มาไว้บน LINE Chatbot",
