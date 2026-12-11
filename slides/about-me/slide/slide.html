@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punsiri Boonyakiat · About me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--navy:#1b2559;--navy2:#26347a;--blue:#3d6b9e;--steel:#7397c2;--sky:#e7effa;--soft:#f5f8fd;--line:#d6e0ef;--ink:#121a35;--muted:#5a6683;--orange:#f28c28;--amber:#f7b955;--green:#15a05b;--red:#e5484d;--purple:#5b2df5;--purple2:#8b5cf6;--hl:#3b33b8;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff;overflow:hidden;font-family:Inter,'Noto Sans Thai',system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:50% 50%;overflow:hidden;background:#fff}
+.slide{position:absolute;inset:0;padding:34px 48px 26px;display:flex;flex-direction:column;background:radial-gradient(1200px 500px at 100% 0%,#eef3ff 0%,transparent 60%),radial-gradient(900px 500px at 0% 100%,#f3f0ff 0%,transparent 55%),#fff;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .55s var(--ease),transform .7s var(--ease),visibility 0s .55s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--ease),transform .7s var(--ease)}
+.slide.past{transform:translateX(-40px)}
+/* --- entrance animations --- */
+.slide .a,.slide .tbl tbody tr{opacity:0}
+.slide.active .a{animation:up .75s var(--ease) both;animation-delay:var(--d,0s)}
+.slide.active .a.l{animation-name:fl}.slide.active .a.r{animation-name:fr}.slide.active .a.z{animation-name:pop}
+.slide.active .tbl tbody tr{animation:fl .55s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fl{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes fr{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:none}}
+.gy,.gx,.gxr{transform-box:fill-box}
+.gy{transform-origin:50% 100%;transform:scaleY(0)}.gy.neg{transform-origin:50% 0}
+.gx{transform-origin:0 50%;transform:scaleX(0)}.gxr{transform-origin:100% 50%;transform:scaleX(0)}
+.slide.active .gy{animation:gy 1s var(--ease) both;animation-delay:var(--d,.3s)}
+.slide.active .gx,.slide.active .gxr{animation:gx 1s var(--ease) both;animation-delay:var(--d,.3s)}
+@keyframes gy{to{transform:scaleY(1)}}@keyframes gx{to{transform:scaleX(1)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .draw{animation:dr 2.2s ease-in-out forwards;animation-delay:var(--d,.4s)}
+@keyframes dr{to{stroke-dashoffset:0}}
+.fade{opacity:0}.slide.active .fade{animation:fo .6s ease forwards;animation-delay:var(--d,1s)}
+@keyframes fo{to{opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,140,40,.45)}50%{box-shadow:0 0 0 14px rgba(242,140,40,0)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+@keyframes flow{to{background-position:28px 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* --- chrome --- */
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;margin-bottom:16px;flex:none}
+.hd h2{font:700 33px/1.15 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.hd h2 .hl{background:linear-gradient(90deg,var(--navy),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--blue);font-size:16.5px;margin-top:6px}
+.hd.xh{margin-bottom:12px}
+.hd.xh .ext{display:inline-block;background:#241c4a;color:#fff;font:700 12.5px/1 Inter;padding:6px 12px;border-radius:999px;margin-bottom:8px}
+.hd.xh h2{font-size:34px}
+.hd.xh .hl{background:linear-gradient(90deg,#4f3de8,#7a4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand img{height:100px;margin:-24px -38px -28px 0;display:block}
+.brand b{display:block;font:700 23px/1 Inter;color:var(--navy)}.brand b i{font-style:normal;color:var(--blue)}
+.brand small{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-top:5px;text-align:right}
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.ft{display:flex;justify-content:space-between;gap:30px;font-size:12.5px;color:#7a86a3;font-style:italic;margin-top:10px;flex:none}
+.ft b{font-style:normal;color:#9aa4bd;font-weight:500}
+/* --- components --- */
+.row{display:flex;gap:16px;min-height:0}.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.f1{flex:1;min-width:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px -22px rgba(27,37,89,.45);display:flex;flex-direction:column;min-height:0}
+.ph{background:var(--blue);color:#fff;text-align:center;padding:9px 12px;font-weight:600;font-size:15px;letter-spacing:.01em;position:relative;overflow:hidden}
+.ph small{display:block;font-weight:400;opacity:.85;font-size:13px;margin-top:1px}
+.ph.n{background:var(--navy)}.ph.g{background:var(--green)}.ph.s{background:var(--steel)}
+.ph::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-120%)}
+.slide.active .ph::after{animation:shimmer 1.6s ease .6s}
+.pb{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.it{display:flex;align-items:center;gap:14px;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 14px;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;flex:1}
+.it:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(27,37,89,.5);border-color:#b9c9e6}
+.ic{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.ic svg{width:20px;height:20px;stroke-width:2.2}
+.ic.n{background:var(--navy)}.ic.g{background:var(--green)}.ic.o{background:var(--orange)}.ic.p{background:var(--purple)}
+.it h4{font-size:15.5px;color:var(--navy);font-weight:700}
+.it p{font-size:13px;color:#3d4766;line-height:1.38;margin-top:2px}
+.pill{margin-left:auto;background:#e3ebf7;color:var(--navy);font-size:13px;padding:9px 12px;border-radius:8px;white-space:nowrap;min-width:150px;text-align:center;flex:none;font-weight:500}
+.band{background:linear-gradient(120deg,var(--navy) 0%,#22307a 60%,#2d2a8a 100%);color:#fff;border-radius:14px;padding:16px 8px;display:grid;position:relative;overflow:hidden;flex:none}
+.band>div{text-align:center;padding:4px 10px;border-right:1px solid rgba(255,255,255,.22)}
+.band>div:last-child{border-right:0}
+.band .k{font:800 44px/1.1 'Plus Jakarta Sans',Inter;letter-spacing:-.02em}
+.band .k.o{color:var(--amber)}
+.band .l{font-size:13px;opacity:.85;margin-top:4px}
+.band .cap{position:absolute;top:8px;left:16px;font-size:12px;letter-spacing:.14em;font-weight:700;opacity:.8}
+.band::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 50%,rgba(139,92,246,.35),transparent 40%);animation:floaty 8s ease-in-out infinite}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{background:var(--navy);color:#fff;font-weight:600;padding:8px 10px;text-align:left;font-size:12.5px}
+.tbl th:first-child{border-top-left-radius:8px}.tbl th:last-child{border-top-right-radius:8px}
+.tbl td{padding:6px 10px;border-bottom:1px solid var(--line);background:#fff}
+.tbl tbody tr:hover td{background:#f2f6ff}
+.tbl tr.grp td{background:var(--sky);font-weight:700;color:var(--navy)}
+.tbl tr.tot td{font-weight:700;background:#f4f7fc}
+.tbl.c td:not(:first-child),.tbl.c th:not(:first-child){text-align:center}
+.rate{display:inline-block;padding:7px 0;width:68px;text-align:center;border-radius:7px;font-size:13px;font-weight:600;flex:none}
+.r-l{background:#e6eef9;color:var(--navy)}.r-m{background:var(--steel);color:#fff}.r-h{background:var(--navy);color:#fff}
+.chip-o{background:var(--orange);color:#fff}
+.k-big{font:800 52px/1 'Plus Jakarta Sans',Inter;color:var(--navy);letter-spacing:-.02em}
+.eyebrow{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--blue);text-transform:uppercase}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden}
+.card.hi{border:2px solid var(--orange);background:linear-gradient(180deg,#eef3fc,#e7eefa)}
+.arrow{width:46px;flex:none;display:grid;place-items:center;color:var(--blue)}
+.arrow svg{width:40px;height:40px;animation:floaty 2.4s ease-in-out infinite}
+.lane{height:3px;background:repeating-linear-gradient(90deg,var(--blue) 0 10px,transparent 10px 14px);background-size:28px 3px;animation:flow 1s linear infinite}
+.tag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:600;background:#e3ebf7;color:var(--navy)}
+.static *{animation:none!important;transition:none!important}.static .slide .a,.static .slide .tbl tbody tr,.static .fade{opacity:1}.static .gy,.static .gx,.static .gxr{transform:none}.static .draw{stroke-dashoffset:0}
+.dense .tbl.mid td{padding:7.5px 9px}.roomy td{padding:12px 10px}.roomy2 td{padding:15px 10px}
+.slide .fh{opacity:0!important;transform:translateY(14px);pointer-events:none}
+.slide .fin{animation:frin .55s cubic-bezier(.16,1,.3,1) both!important}
+@keyframes frin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#stage{cursor:pointer}
+/* --- ui chrome --- */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--purple2),var(--orange));z-index:20;transition:width .6s var(--ease)}
+#ctrl{position:fixed;right:18px;bottom:16px;z-index:20;display:flex;align-items:center;gap:6px;background:rgba(15,22,48,.78);backdrop-filter:blur(8px);padding:6px;border-radius:999px;color:#fff;font-size:13px;transition:opacity .4s}
+#ctrl button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:16px}
+#ctrl button:hover{background:rgba(255,255,255,.25)}
+/* export PDF: print the main story only, one 1600x900 slide per page */
+@page{size:1600px 900px;margin:0}
+html.printing,html.printing body{height:auto;overflow:visible;background:#fff}
+html.printing *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.printing body>*:not(#viewport){display:none!important}
+html.printing #viewport{position:static;display:block}
+html.printing #stage{position:static;transform:none!important;width:1600px!important;height:auto!important;overflow:visible}
+html.printing .slide:not(.pr){display:none!important}
+html.printing .slide.pr{position:relative;inset:auto;width:1600px;height:900px;opacity:1;visibility:visible;transform:none;overflow:hidden}
+html.printing .slide.pr~.slide.pr{break-before:page}
+html.printing .slide.pr *{box-shadow:none!important;backdrop-filter:none!important}
+html.printing .pres img,html.printing .s-ty .typres img{box-shadow:none!important;border:2px solid #0a8ff0}
+html.printing .s-title h1 em,html.printing .s-ty h1{background:none!important;-webkit-text-fill-color:currentColor;color:#0a4ff0}
+#ctrl button svg{width:16px;height:16px}#ctrl button.on{background:#f28c28}
+#notesPane{position:fixed;left:18px;bottom:16px;z-index:21;width:min(580px,calc(100vw - 36px));height:min(620px,70vh);overflow:auto;resize:both;border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);display:none}#notesPane.open{display:block}
+#ctrl .cnt{min-width:64px;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer}
+body.idle #ctrl{opacity:0}
+#menu{position:fixed;right:18px;bottom:64px;z-index:21;background:rgba(15,22,48,.94);backdrop-filter:blur(10px);border-radius:14px;padding:8px;max-height:70vh;overflow:auto;width:380px;display:none}
+#menu.open{display:block}
+#menu a{display:flex;gap:10px;color:#cfd6ea;text-decoration:none;font-size:13px;padding:7px 10px;border-radius:8px}
+#menu a:hover,#menu a.cur{background:rgba(255,255,255,.12);color:#fff}
+#menu a span{opacity:.5;width:22px;text-align:right;flex:none}
+/* appendix divider */
+.slide.s-div{background:#fff;justify-content:center;padding:0 140px}
+.s-div .eyebrow{margin-bottom:18px}
+.s-div h1{font:800 96px/1 'Plus Jakarta Sans',Inter;letter-spacing:-.03em;color:var(--ink)}
+.s-div .dvbar{width:72px;height:4px;border-radius:2px;background:linear-gradient(90deg,#0aa6f5,#0a4ff0);margin:30px 0 26px}
+.s-div p{font-size:20px;color:var(--muted);max-width:760px;line-height:1.45}
+.s-div ol{list-style:none;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 40px;max-width:1320px;counter-reset:ax}
+.s-div li{display:flex;gap:10px;align-items:baseline;font-size:17px;color:var(--ink);padding:9px 0;border-top:1px solid var(--line)}
+.s-div li b{color:var(--blue);font-weight:700;width:14px;flex:none}
+/* all-slides overview */
+#ov{position:fixed;inset:0;z-index:30;background:#0f1630;overflow:auto;padding:28px 32px 40px;display:none}
+#ov.open{display:block}
+#ov .ovh{display:flex;justify-content:space-between;align-items:center;color:#fff;margin:0 auto 18px;max-width:1700px;font:700 18px 'Plus Jakarta Sans',Inter}
+#ov .ovh button{border:0;background:rgba(255,255,255,.12);color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+#ov .ovh button:hover{background:rgba(255,255,255,.25)}
+#ov .ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px 18px;max-width:1700px;margin:0 auto}
+#ov .ovt{cursor:pointer;color:#cfd6ea;font-size:13px}
+#ov .ovt .fr{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#fff;outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s}
+#ov .ovt:hover .fr{outline-color:rgba(255,255,255,.45)}
+#ov .ovt.cur .fr{outline-color:#f28c28}
+#ov .ovt .fr>div{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none}
+#ov .ovt .slide{opacity:1;visibility:visible;transform:none}
+#ov .ovt .cap{display:flex;gap:8px;margin-top:8px;line-height:1.3}
+#ov .ovt .cap span{opacity:.5;flex:none}
+#ov .ovsep{grid-column:1/-1;display:flex;align-items:center;gap:14px;color:#fff;font:700 13px Inter;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
+#ov .ovsep::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.2)}
+/* one headline style for every slide: same size, dark text, one solid highlight colour (no gradient: it prints as solid blocks) */
+html body .slide .hd h2{font:800 37px/1.15 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.025em;color:var(--ink)}
+html body .slide .hd h2 .hl,html body .slide .hd h2 .st-b{background:none;-webkit-text-fill-color:currentColor;color:var(--hl)}
+</style>
+<style>
+/* title */
+.s-title{padding:0;flex-direction:row;background:radial-gradient(900px 600px at 15% 30%,#e8f3ff,transparent 60%),#fff}
+.masc{position:absolute;z-index:3;filter:drop-shadow(0 30px 30px rgba(10,79,240,.25))}
+.masc img{width:100%;display:block;animation:floaty 4s ease-in-out infinite}
+.s-title .tl{width:46%;padding:0 0 40px 100px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:14px}
+.logo img{height:150px;margin:-34px 0 -40px -78px;display:block}
+.logo span{font:800 78px/1 'Plus Jakarta Sans',Inter;letter-spacing:-.04em;color:#11132e}
+.s-title h1{font:700 40px/1.18 'Plus Jakarta Sans',Inter;letter-spacing:-.02em;margin:26px 0 30px;color:var(--ink)}
+.s-title h1 em{font-style:normal;background:linear-gradient(90deg,#0aa6f5,#0a4ff0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;align-items:center;gap:22px;background:linear-gradient(90deg,#f0f7ff,#f7f9fd);border:1px solid #dcebfb;border-radius:14px;padding:14px 22px;width:max-content}
+.chip{display:flex;align-items:center;gap:12px}
+.chip .ci{width:52px;height:52px;border-radius:12px;background:#e2f0ff;color:#0a6ff0;display:grid;place-items:center}
+.chip .ci svg{width:28px;height:28px}
+.chip b{font:800 32px/1 'Plus Jakarta Sans',Inter;color:#11132e}
+.chip small{font-size:15px;color:#3b3f5c}
+.chips .sep{width:1px;height:44px;background:#cfd2e6}
+.pres{display:flex;align-items:center;gap:12px;margin-top:30px}
+.pres img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px #0a8ff0,0 8px 18px -8px rgba(10,79,240,.5)}
+.pres b{display:block;font-size:16px;color:#11132e}
+.pres small{display:block;font-size:13px;color:#4a5577;margin-top:2px}
+.s-title .tr{position:absolute;right:0;top:0;width:60%;height:100%}
+.s-title .tr{overflow:hidden}
+.s-title .tr .branch{position:absolute;right:0;top:50%;margin-top:-24.45%;width:100%;height:auto;transform-origin:70% 40%;animation:kb 18s ease-in-out infinite alternate}
+.s-title .agd{position:absolute;right:350px;bottom:56px;width:720px;box-shadow:0 10px 30px rgba(27,37,89,.08);z-index:3;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:14px;padding:12px 20px 14px}
+.s-title .agd h6{font:800 12px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.s-title .agd ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px}
+.s-title .agd li{display:flex;align-items:center;gap:8px;font:600 14px/1.2 Inter;color:var(--ink)}
+.s-title .agd li span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--sky);color:var(--navy);font:800 12px/22px Inter;text-align:center}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:floaty 9s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide s-title s-me" data-title="Punsiri Boonyakiat">
+  <style>
+  .s-me .tl{width:52%;padding:0 0 30px 100px}
+  .s-me .eyebrow{margin-bottom:14px}
+  .s-me .nm{font:800 76px/1 'Plus Jakarta Sans',Inter;letter-spacing:-.04em;color:#11132e}
+  .s-me h1{font-size:38px;margin:22px 0 28px;max-width:720px}
+  .s-me .chips{gap:20px;padding:12px 20px}
+  .s-me .chip b{font-size:22px}
+  .s-me .chip small{display:block;font-size:13.5px;margin-top:3px}
+  .s-me .chip .ci{width:46px;height:46px}
+  .s-me .chip .ci svg{width:24px;height:24px}
+  .s-me .chip .ci.lg{background:#fff;border:1px solid #dcebfb;box-shadow:0 6px 14px -10px rgba(27,37,89,.5)}
+  .s-me .chip .ci.lg img{width:30px;height:30px;object-fit:contain;display:block}
+  .s-me .role{display:flex;align-items:center;gap:10px;margin-top:22px;font:600 16px/1.3 Inter;color:var(--muted)}
+  .s-me .role svg{width:18px;height:18px;color:var(--blue)}
+  .s-me .role .cfr{display:inline-grid;place-items:center;background:#fff;border:1px solid #dcebfb;border-radius:10px;padding:6px 10px;box-shadow:0 6px 14px -10px rgba(27,37,89,.5)}
+  .s-me .role .cfr img{height:20px;width:auto;display:block}
+  .s-me .agd{position:static;width:auto;margin-top:26px;max-width:700px}
+  .s-me .agd ol{grid-template-columns:repeat(2,1fr)}
+  .s-me .tr{width:48%;background:#05060c}
+  .s-me .tr img{position:absolute;right:-6%;top:0;height:100%;width:auto;transform-origin:70% 40%;animation:kb 18s ease-in-out infinite alternate}
+  .s-me .tr::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.55) 9%,rgba(255,255,255,0) 22%)}
+  .s-me .tr figcaption{position:absolute;z-index:3;right:28px;bottom:22px;font:500 12.5px Inter;color:rgba(255,255,255,.7)}
+  </style>
+  <div class="blob" style="width:420px;height:420px;background:#b8dcff;left:-120px;top:-80px"></div>
+  <div class="blob" style="width:360px;height:360px;background:#d9ccff;left:380px;bottom:-160px;animation-delay:-4s"></div>
+  <div class="tl">
+    <div class="eyebrow a">About me</div>
+    <div class="nm a">Punsiri Boonyakiat</div>
+    <h1 class="a">I build data and AI that <em>real customers use</em>, then teach others to do the same</h1>
+    <div class="chips a">
+      <div class="chip"><span class="ci lg"><img src="images/gde-logo.png" alt="Google Developers"></span><div><b>Google Developer Expert</b><small>AI</small></div></div>
+      <div class="sep"></div>
+      <div class="chip"><span class="ci lg"><img src="images/logos/line.svg" alt="LINE"></span><div><b>LINE API Expert</b><small>LINE Messaging API</small></div></div>
+    </div>
+    <div class="role a"><span class="cfr"><img src="images/cfr-tops-logo.svg" alt="Tops, Central Food Retail"></span>Lead Data Engineer, Data Analytics, Innovation &amp; AI · Central Food Retail Group</div>
+    <nav class="agd a"><h6>Agenda</h6><ol><li><span>1</span>Who I am and where I work</li><li><span>2</span>What stands out</li><li><span>3</span>Community impact</li><li><span>4</span>How I work</li></ol></nav>
+  </div>
+  <figure class="tr a r"><img src="images/stage.jpg" alt="Punsiri speaking on stage"></figure>
+</section>
+
+<!-- 2 WHO I AM -->
+<section class="slide s-who" data-title="Who I am">
+  <style>
+  .s-who .bd{flex-direction:row;gap:22px}
+  .s-who .ph-card{width:420px;flex:none;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 18px 40px -24px rgba(27,37,89,.6);background:#0b1a3a}
+  .s-who .ph-card img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+  .s-who .ph-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(180deg,transparent,rgba(5,10,30,.85));color:#fff;font:600 14px/1.35 Inter}
+  .s-who .ph-card figcaption small{display:block;font-weight:400;opacity:.8;font-size:12.5px}
+  .s-who .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .s-who .roles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;flex:1;min-height:0}
+  .s-who .it{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:28px 30px;min-height:0}
+  .s-who .it .ic{width:52px;height:52px}
+  .s-who .it .ic.lg{background:#fff;border:1px solid var(--line);box-shadow:0 6px 14px -10px rgba(27,37,89,.5)}
+  .s-who .it .ic.lg img{width:30px;height:30px;object-fit:contain}.s-who .it .ic svg{width:24px;height:24px}
+  .s-who .it h4{font-size:22px;line-height:1.25}
+  .s-who .it p{font-size:17px;line-height:1.5;margin-top:8px}
+  .s-who .it>div{display:flex;flex-direction:column;flex:1;width:100%}
+  .s-who .tags{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+  .s-who .tags .tag{font-size:13px;padding:5px 10px}
+  .s-who .band{grid-template-columns:repeat(4,1fr)}
+  .s-who .band .k{font-size:40px}
+  .s-who .band .l{font-size:14px}
+  </style>
+  <header class="hd"><div><h2>Who I am: <span class="hl">a data engineer who builds with AI</span></h2></div></header>
+  <div class="bd">
+    <figure class="ph-card a l"><img src="images/line-dc-2024.jpg" alt="Punsiri on stage at LINE Thailand Developer Conference 2024"><figcaption>LINE Thailand Developer Conference 2024<small>Speaker, retail chatbot with Gemini</small></figcaption></figure>
+    <div class="rt">
+      <div class="roles">
+        <div class="it a"><span class="ic lg"><img src="images/cfr-tops-logo.svg" alt="Tops, Central Food Retail" style="width:38px"></span><div><h4>Lead Data Engineer, Central Food Retail Group</h4><p>Data Analytics, Innovation &amp; AI team at one of Thailand's largest supermarket chains. I build the pipelines that feed AI models and generative AI search.</p><div class="tags"><span class="tag">Data pipelines</span><span class="tag">Vertex AI</span><span class="tag">Retail chatbots</span></div></div></div>
+        <div class="it a"><span class="ic lg"><img src="images/gde-logo.png" alt="Google Developers"></span><div><h4>Google Developer Expert, AI</h4><p>I speak, teach and write about Gemini, Vertex AI and AI agents for developers across Asia.</p><div class="tags"><span class="tag">Gemini</span><span class="tag">ADK</span><span class="tag">MCP</span><span class="tag">A2A</span><span class="tag">Gemma</span></div></div></div>
+        <div class="it a"><span class="ic lg"><img src="images/logos/line.svg" alt="LINE"></span><div><h4>LINE API Expert</h4><p>I build chatbots and agents on LINE with Google AI, and show other developers how in talks and workshops.</p><div class="tags"><span class="tag">LINE Messaging API</span><span class="tag">LINE Bot MCP Server</span><span class="tag">LINE MINI App</span></div></div></div>
+        <div class="it a"><span class="ic o"><i data-lucide="badge-check"></i></span><div><h4>Google Cloud Professional Data Engineer</h4><p>Certified on Google Cloud. I use the Gemini API and Gemini Code Assist to make my own data workflows better.</p><div class="tags"><span class="tag">BigQuery</span><span class="tag">Gemini API</span><span class="tag">Gemini Code Assist</span></div></div></div>
+      </div>
+      <div class="band a"><span class="cap">AT A GLANCE</span>
+        <div><div class="k">5+</div><div class="l">years in data and AI</div></div>
+        <div><div class="k o">70K+</div><div class="l">developers reached (self-reported)</div></div>
+        <div><div class="k">2019</div><div class="l">writing on data and AI since</div></div>
+        <div><div class="k">Mom</div><div class="l">and still a learner</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span></span><b></b></footer>
+</section>
+
+<section class="slide s-cw" data-title="Where I work">
+  <style>
+  .s-cw .bd{flex-direction:row;gap:22px}
+  .s-cw .cw-ph{width:560px;flex:none;position:relative;border-radius:18px;overflow:hidden;background:#1a1410;box-shadow:0 22px 46px -26px rgba(27,37,89,.7)}
+  .s-cw .cw-ph img.pic{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+  .s-cw .cw-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(8,10,24,.88) 100%)}
+  .s-cw .cw-row{display:flex;align-items:center;gap:10px}
+  .s-cw .cw-logo{background:#fff;border-radius:999px;padding:4px 12px;display:inline-flex}
+  .s-cw .cw-logo img{height:26px;display:block}
+  .s-cw .cw-cap{position:absolute;z-index:2;left:22px;right:22px;bottom:18px;color:#fff}
+  .s-cw .cw-cap .tg{display:inline-flex;align-items:center;gap:8px;background:#06c755;color:#fff;border-radius:999px;padding:5px 12px 5px 6px;font:700 13px Inter}
+  .s-cw .cw-cap .tg img{width:22px;height:22px;border-radius:50%;background:#fff;padding:2px}
+  .s-cw .cw-cap b{display:block;font:700 23px/1.25 'Plus Jakarta Sans',Inter;margin-top:10px}
+  .s-cw .cw-cap small{display:block;font:500 13.5px/1.4 Inter;opacity:.82;margin-top:5px}
+  .s-cw .cw-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .s-cw .cw-kp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;flex:1;min-height:0}
+  .s-cw .cw-k{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;box-shadow:0 14px 34px -24px rgba(27,37,89,.45)}
+  .s-cw .cw-k::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--navy))}
+  .s-cw .cw-k .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .s-cw .cw-k .num{font:800 72px/1 'Plus Jakarta Sans',Inter;letter-spacing:-.03em;color:var(--c,var(--navy))}
+  .s-cw .cw-k .num small{font-size:36px;letter-spacing:-.01em}
+  .s-cw .cw-k .pr{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 9px;font:600 14px Inter;color:var(--navy);white-space:nowrap}
+  .s-cw .cw-k .pr img{width:20px;height:20px}
+  .s-cw .cw-k h4{font:700 22px/1.3 'Plus Jakarta Sans',Inter;color:var(--ink);margin-top:16px}
+  .s-cw .cw-k p{font-size:17px;line-height:1.5;color:#3d4766;margin-top:8px}
+  .s-cw .cw-strip{display:flex;gap:14px}
+  .s-cw .cw-strip>div{flex:1;display:flex;align-items:center;gap:14px;background:var(--sky);border-radius:14px;padding:13px 18px}
+  .s-cw .cw-strip b{font:800 26px/1 'Plus Jakarta Sans',Inter;color:var(--navy);white-space:nowrap}
+  .s-cw .cw-strip span{font-size:14.5px;line-height:1.35;color:#2c3758}
+  .s-cw .cw-me{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,var(--navy) 0%,#22307a 60%,#2d2a8a 100%);color:#fff;border-radius:14px;padding:15px 22px}
+  .s-cw .cw-me .ic{background:var(--orange);width:46px;height:46px}
+  .s-cw .cw-me .lb{font:700 12px Inter;letter-spacing:.14em;opacity:.75;text-transform:uppercase}
+  .s-cw .cw-me b{display:block;font:700 19px/1.3 'Plus Jakarta Sans',Inter;margin-top:3px}
+  .s-cw .cw-me b em{font-style:normal;color:var(--amber)}
+  </style>
+  <header class="hd"><div><h2>Where I work: <span class="hl">Central Retail brings Gemini to Tops shoppers</span></h2></div></header>
+  <div class="bd">
+    <figure class="cw-ph a l">
+      <img class="pic" src="images/tops-chefbot.jpg" alt="Tops Food Hall staff showing Chefbot on a phone">
+      <figcaption class="cw-cap">
+        <div class="cw-row"><span class="cw-logo"><img src="images/central-retail-logo.png" alt="Central Retail"></span><span class="tg"><img src="images/logos/line.svg" alt="">Tops Thailand LINE account</span></div>
+        <b>Chefbot turns a recipe into a shopping list</b>
+        <small>Launched 9 Oct 2024 at Tops, the largest supermarket chain in Thailand. Photo: Google Cloud</small>
+      </figcaption>
+    </figure>
+    <div class="cw-rt">
+      <div class="cw-kp">
+        <div class="cw-k a" style="--c:#0a6ff0">
+          <div class="top"><div class="num">50K<small>+</small></div><span class="pr"><img src="images/gcp/gemini.svg" alt="">Gemini</span></div>
+          <h4>Tops products Chefbot can match</h4>
+          <p>Recipe ingredients map to over 50,000 Tops SKUs, so personal shoppers get a ready list and finish orders faster.</p>
+        </div>
+        <div class="cw-k a" style="--c:var(--green)">
+          <div class="top"><div class="num">94<small>%</small></div><span class="pr"><img src="images/gcp/vertex_ai.svg" alt="">Vertex AI Search</span></div>
+          <h4>Less search time for personal shoppers</h4>
+          <p>Visual search answers price, promotion and stock questions in 1–2 minutes instead of 32.</p>
+        </div>
+        <div class="cw-k a" style="--c:var(--orange)">
+          <div class="top"><div class="num">+10<small>%</small></div><span class="pr"><img src="images/gcp/vertex_ai.svg" alt="">Vertex AI Search</span></div>
+          <h4>Conversion uplift</h4>
+          <p>The same visual search tool helps customers buy the right product.</p>
+        </div>
+        <div class="cw-k a" style="--c:var(--purple)">
+          <div class="top"><div class="num">50<small>%</small></div><span class="pr"><img src="images/gcp/vertex_ai.svg" alt="">Vertex AI LLMs</span></div>
+          <h4>Faster product descriptions</h4>
+          <p>Up to 50% faster, in English and Thai, for 400 new products a day.</p>
+        </div>
+      </div>
+      <div class="cw-strip a">
+        <div><b>6 → 2</b><span>months to launch a new AI use case with Gemini Flash</span></div>
+        <div><b>1M+</b><span>customer feedback analysed a year by a Gemini insight chatbot</span></div>
+      </div>
+      <div class="cw-me a">
+        <span class="ic"><i data-lucide="database"></i></span>
+        <div><div class="lb">My part</div><b>Lead Data Engineer, Data Analytics, Innovation &amp; AI: <em>data pipelines for AI</em> and <em>LINE + Vertex AI chatbots</em> for retail</b></div>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>Source: Google Cloud customer story “Central Group: Pioneering the future of retail with AI”, cloud.google.com/customers/central-group. Company results, not personal figures.</span><b></b></footer>
+</section>
+
+<section class="slide s-tb" data-title="Tops AI chatbot">
+  <style>
+  .s-tb .bd{flex-direction:row;gap:24px}
+  .s-tb .tb-l{width:1110px;flex:none;display:flex;flex-direction:column;gap:14px}
+  .s-tb .tb-shot{position:relative;width:1110px;height:588px;flex:none;display:flex;align-items:center;justify-content:space-evenly;padding:22px 20px 14px;border-radius:18px;background:radial-gradient(700px 360px at 50% 30%,#fff 0%,#fff3f1 70%,#ffe9e5 100%);border:1px solid #f6d6d0}
+  .s-tb .tb-ph{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .s-tb .tb-ph img{height:486px;width:auto;display:block;filter:drop-shadow(0 18px 22px rgba(120,20,10,.28))}
+  .s-tb .tb-ph span{display:inline-flex;align-items:center;gap:8px;font:700 15px Inter;color:var(--ink)}
+  .s-tb .tb-ph span b{width:28px;height:28px;border-radius:50%;background:#e53b2f;color:#fff;display:grid;place-items:center;font:800 14px 'Plus Jakarta Sans',Inter}
+  .s-tb .tb-ph.key span b{background:#ffb703;color:#5a1a00}
+  .s-tb .tb-ph.key img{filter:drop-shadow(0 0 0 #e53b2f) drop-shadow(0 18px 26px rgba(229,59,47,.45))}
+  .s-tb .tb-base{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;box-shadow:0 12px 30px -24px rgba(27,37,89,.45)}
+  .s-tb .tb-base img.tops{height:30px}
+  .s-tb .tb-base .sep{width:1px;height:30px;background:var(--line)}
+  .s-tb .tb-base .df{display:flex;align-items:center;gap:10px;font:600 15px/1.3 Inter;color:var(--navy)}
+  .s-tb .tb-base .df img{width:30px;height:30px}
+  .s-tb .tb-base .df small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+  .s-tb .tb-base .dt{margin-left:auto;text-align:right;font:600 14px/1.3 Inter;color:var(--navy)}
+  .s-tb .tb-base .dt small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+  .s-tb .tb-val{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;min-height:0}
+  .s-tb .tb-val>div{display:flex;align-items:center;gap:12px;background:#fff4f2;border:1px solid #f6cfc9;border-radius:14px;padding:10px 16px}
+  .s-tb .tb-val svg{flex:none;width:26px;height:26px;color:#e53b2f}
+  .s-tb .tb-val b{display:block;font:700 16px/1.25 'Plus Jakarta Sans',Inter;color:var(--ink)}
+  .s-tb .tb-val small{display:block;font-size:13.5px;line-height:1.35;color:#5a3a36;margin-top:2px}
+  .s-tb .tb-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+  .s-tb .tb-f{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .s-tb .tb-f .no{flex:none;width:34px;height:34px;border-radius:50%;background:#e53b2f;color:#fff;display:grid;place-items:center;font:800 16px 'Plus Jakarta Sans',Inter}
+  .s-tb .tb-f.key .no{background:#ffb703;color:#5a1a00}
+  .s-tb .tb-f .no svg{width:19px;height:19px}
+  .s-tb .tb-f h4{font:700 18px/1.25 'Plus Jakarta Sans',Inter;color:var(--ink)}
+  .s-tb .tb-f p{font-size:14.5px;line-height:1.42;color:#3d4766;margin-top:3px}
+  .s-tb .tb-f.key{background:#fff4f2;border:2px solid #e53b2f}
+  .s-tb .tb-f.key .new{display:inline-block;margin-left:8px;vertical-align:3px;background:#e53b2f;color:#fff;font:700 11px/1 Inter;letter-spacing:.06em;padding:4px 7px;border-radius:5px}
+  .s-tb .tb-th{display:flex;gap:12px;align-items:center;font-size:14.5px;line-height:1.4;color:#2c3758;background:var(--sky);border-radius:12px;padding:11px 14px}
+  .s-tb .tb-th svg{flex:none;width:22px;height:22px;color:var(--blue)}
+  .s-tb .tb-team{margin-top:auto;background:linear-gradient(120deg,var(--navy) 0%,#22307a 60%,#2d2a8a 100%);color:#fff;border-radius:14px;padding:15px 18px}
+  .s-tb .tb-team .lb{font:700 12px Inter;letter-spacing:.06em;white-space:nowrap;opacity:.75;text-transform:uppercase}
+  .s-tb .tb-team p{font:600 15.5px/1.45 Inter;margin-top:6px}
+  .s-tb .tb-team p em{font-style:normal;color:var(--amber)}
+  .s-tb .tb-team .nx{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2);font:500 14px/1.35 Inter;opacity:.92}
+  .s-tb .tb-team .nx svg{width:18px;height:18px;color:var(--amber);flex:none}
+  </style>
+  <header class="hd"><div><h2>Tops AI chatbot: <span class="hl">check stock at your store before you go</span></h2></div></header>
+  <div class="bd">
+    <div class="tb-l">
+      <div class="tb-shot a l">
+        <div class="tb-ph"><img src="images/tops-phone-1.png" alt="Tops app home with Chat with Topster"><span><b>1</b>Chat 24/7</span></div>
+        <div class="tb-ph key"><img src="images/tops-phone-2.png" alt="Chatbot checking stock at two Tops stores"><span><b>2</b>Stock check</span></div>
+        <div class="tb-ph"><img src="images/tops-phone-3.png" alt="Chatbot finding the nearest Tops stores"><span><b>3</b>Nearest store</span></div>
+        <div class="tb-ph"><img src="images/tops-phone-4.png" alt="Chatbot showing order details"><span><b>4</b>Order status</span></div>
+      </div>
+      <div class="tb-base a">
+        <img class="tops" src="images/tops-logo.png" alt="Tops">
+        <span class="sep"></span>
+        <div class="df"><img src="images/gcp/dialogflow_cx.svg" alt=""><div>Google Cloud Conversational Agents<small>formerly Dialogflow CX · Customer Engagement Suite</small></div></div>
+        <div class="dt">Launched 3 Dec 2025<small>TOPS app and TOPS ONLINE</small></div>
+      </div>
+      <div class="tb-val a">
+        <div><i data-lucide="route-off"></i><div><b>Fewer wasted trips</b><small>Shoppers check stock before they leave home</small></div></div>
+        <div><i data-lucide="headset"></i><div><b>Lower service cost</b><small>Common questions answered 24/7 by the agent</small></div></div>
+        <div><i data-lucide="line-chart"></i><div><b>Shopper insights</b><small>Data-driven insight into how customers shop</small></div></div>
+      </div>
+    </div>
+    <div class="tb-r">
+      <div class="tb-f a"><span class="no">1</span><div><h4>Chat with Topster, 24/7</h4><p>Instant answers to common questions and policies, right inside the TOPS app.</p></div></div>
+      <div class="tb-f key a"><span class="no">2</span><div><h4>Real-time stock check<span class="new">NEW</span></h4><p>See if a product is in stock at your nearest TOPS before the trip.</p></div></div>
+      <div class="tb-f a"><span class="no">3</span><div><h4>Smart store navigation</h4><p>Find the nearest TOPS and get directions.</p></div></div>
+      <div class="tb-f a"><span class="no">4</span><div><h4>Order status tracking</h4><p>Ask where an order is and get live details back.</p></div></div>
+      <div class="tb-th a"><i data-lucide="languages"></i><span>Understands casual Thai and regional dialects, with multi-language support.</span></div>
+      <div class="tb-team a">
+        <div class="lb">Data Analytics &amp; AI · Central Food Retail</div>
+        <p>Backend data connected to a conversational layer: <em>fast answers on data-heavy questions</em> like stock and orders, for <em>thousands of chats at once</em>.</p>
+        <div class="nx"><i data-lucide="arrow-right-circle"></i>Next: personalized shopping intelligence, linked to the loyalty program</div>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>Source: Tops corporate news, 3 Dec 2025, “TOPS Unveils Next-Generation AI chatbot in Partnership with Google Cloud”, corporate.tops.co.th. Screens: Tops / Central Retail.</span><b></b></footer>
+</section>
+
+<!-- 3 WHAT STANDS OUT -->
+<section class="slide s-hl" data-title="What stands out">
+  <style>
+  .s-hl .bd{flex-direction:row;gap:18px}
+  .s-hl .hc{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;position:relative;overflow:hidden;box-shadow:0 18px 40px -28px rgba(27,37,89,.55);--c:var(--navy);--t:var(--sky)}
+  .s-hl .hc::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+  .s-hl .hc.c2{--c:var(--green);--t:#e3f5ec}
+  .s-hl .hc.c3{--c:var(--orange);--t:#fdf0e2}
+  .s-hl .hc.c4{--c:var(--purple);--t:#ece7fe}
+  .s-hl .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .s-hl .num{font:800 15px/1 'Plus Jakarta Sans',Inter;color:var(--c);letter-spacing:.08em}
+  .s-hl .num small{display:block;font:700 12px/1 Inter;letter-spacing:.16em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+  .s-hl .lg{display:flex;gap:8px}
+  .s-hl .lg span{width:56px;height:56px;border-radius:12px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center}
+  .s-hl .lg img{width:34px;height:34px;object-fit:contain;display:block}
+  .s-hl .lg span.ico{background:var(--t);border-color:transparent;color:var(--c)}
+  .s-hl .lg span.ico svg{width:28px;height:28px;stroke-width:2.1}
+  .s-hl h3{font:800 27px/1.18 'Plus Jakarta Sans',Inter;letter-spacing:-.02em;color:var(--ink);min-height:64px}
+  .s-hl .why{font-size:17px;line-height:1.5;color:#3d4766;margin-top:14px}
+  .s-hl .pf{list-style:none;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:16px}
+  .s-hl .pf li{display:flex;gap:11px;font-size:15.5px;line-height:1.42;color:var(--ink)}
+  .s-hl .pf li svg{width:19px;height:19px;flex:none;margin-top:2px;color:var(--c);stroke-width:2.3}
+  .s-hl .pf li b{font-weight:700;color:var(--navy)}
+  .s-hl .pf li span{color:var(--muted)}
+  .s-hl .stk{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .s-hl .stk .tag{background:var(--t);color:var(--ink);font-size:13.5px;padding:5px 10px}
+  .s-hl .st{min-height:112px;margin-top:auto;background:var(--t);border-radius:12px;padding:18px 18px;display:flex;align-items:center;gap:14px}
+  .s-hl .st .k{font:800 46px/1 'Plus Jakarta Sans',Inter;letter-spacing:-.02em;color:var(--c);flex:none}
+  .s-hl .st .k em{font-style:normal;font-size:20px;margin-left:2px}
+  .s-hl .st .l{font-size:14.5px;line-height:1.35;color:var(--ink);min-width:0}
+  .s-hl .st .l b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:3px}
+  </style>
+  <header class="hd"><div><h2>What stands out: <span class="hl">data-first AI, shipped on LINE, taught hands-on</span></h2></div></header>
+  <div class="bd">
+    <article class="hc c1 a" style="--d:.05s">
+      <div class="top"><div class="num">01<small>Data + AI</small></div><div class="lg"><span><img src="images/gcp/bigquery.svg" alt="BigQuery"></span><span><img src="images/gcp/vertex_ai.svg" alt="Vertex AI"></span></div></div>
+      <h3>Solid data first, then AI on top</h3>
+      <p class="why">Pipelines and data quality come before any model or chatbot, so the AI has something solid to stand on.</p>
+      <ul class="pf">
+        <li><i data-lucide="graduation-cap"></i><div><b>Data &amp; AI Bootcamp 2024</b> <span>2-day instructor: Airflow and BigQuery through to Vertex AI Agent Builder</span></div></li>
+        <li><i data-lucide="sparkles"></i><div><b>Gemini for Data Scientist</b> <span>Gemini in BigQuery, ChaiyoGCP code-along, May 2024</span></div></li>
+        <li><i data-lucide="file-text"></i><div><b>BigQuery AI: generative AI with SQL</b> <span>article, Jul 2026</span></div></li>
+        <li><i data-lucide="layout-dashboard"></i><div><b>Gemini and Data Canvas in BigQuery</b> <span>article, Jun 2024</span></div></li>
+      </ul>
+      <div class="st"><div class="k">804</div><div class="l"><b>Article readers</b>Gemini Code Assist for Data Engineers</div></div>
+    </article>
+    <article class="hc c2 a" style="--d:.15s">
+      <div class="top"><div class="num">02<small>Google AI × LINE</small></div><div class="lg"><span><img src="images/gcp/gemini.svg" alt="Gemini"></span><span><img src="images/logos/line.svg" alt="LINE"></span></div></div>
+      <h3>Gemini where Thai customers already chat</h3>
+      <p class="why">I connect Gemini and Vertex AI with the LINE Messaging API: retail chatbots for search, product lookup and service inside LINE.</p>
+      <ul class="pf">
+        <li><i data-lucide="mic"></i><div><b>Retail chatbot with Gemini</b> <span>LINE Thailand Developer Conference and GDG DevFest Bangkok, Nov 2024</span></div></li>
+        <li><i data-lucide="bot"></i><div><b>Agentic AI with LINE</b> <span>and Conversational Agents, LINE DEV Meetup #6, Mar 2025</span></div></li>
+        <li><i data-lucide="smartphone"></i><div><b>Vibe Coding a LINE MINI App</b> <span>LINE Developers Thailand workshop, Jun 2026</span></div></li>
+      </ul>
+      <div class="st"><div class="k">1.2K</div><div class="l"><b>Attendees</b>ADK and LINE Bot MCP Server talk, Sep 2025</div></div>
+    </article>
+    <article class="hc c3 a" style="--d:.25s">
+      <div class="top"><div class="num">03<small>Hands-on</small></div><div class="lg"><span class="ico"><i data-lucide="hammer"></i></span><span><img src="images/gcp/cloud_run.svg" alt="Cloud Run"></span></div></div>
+      <h3>I teach by building, not by slides</h3>
+      <p class="why">Most of my sessions are code-alongs or workshops. People leave with a working app, not just a slide deck.</p>
+      <ul class="pf">
+        <li><i data-lucide="timer"></i><div><b>GDG DevFest Bangkok 2026</b> <span>MediaPipe demos and a 15-minute Build Challenge</span></div></li>
+        <li><i data-lucide="rocket"></i><div><b>AI Agent Jetpack</b> <span>Build AI Agent with ADK workshop, Jul 2025</span></div></li>
+        <li><i data-lucide="trophy"></i><div><b>LINE Chatbot with Gemini</b> <span>workshop, Thai National Telecom AI Hackathon 2025</span></div></li>
+        <li><i data-lucide="image"></i><div><b>ChaiyoGCP Season 5</b> <span>code-along: AI apps with Gemini and Imagen, Mar 2025</span></div></li>
+      </ul>
+      <div class="st"><div class="k">157</div><div class="l"><b>Trained</b>in one MCP, ADK and A2A workshop, Build with AI Bangkok 2026</div></div>
+    </article>
+    <article class="hc c4 a" style="--d:.35s">
+      <div class="top"><div class="num">04<small>AI agents</small></div><div class="lg"><span><img src="images/gcp/adk.png" alt="Agent Development Kit"></span><span><img src="images/logos/antigravity.png" alt="Antigravity"></span></div></div>
+      <h3>Early on the newest Google AI stack</h3>
+      <p class="why">I teach new agent tools while developers are still learning them, from first build to evaluation and deployment.</p>
+      <div class="stk"><span class="tag">ADK</span><span class="tag">MCP</span><span class="tag">A2A</span><span class="tag">Memory Bank</span><span class="tag">Skills</span><span class="tag">Agents CLI</span><span class="tag">Gemma</span><span class="tag">MediaPipe</span></div>
+      <ul class="pf">
+        <li><i data-lucide="brain"></i><div><b>GDG DevFest Shanghai 2026</b> <span>agents that remember, with ADK and Memory Bank</span></div></li>
+        <li><i data-lucide="cpu"></i><div><b>Chengdu workshop 2026</b> <span>open-source agents with Gemma and ADK</span></div></li>
+        <li><i data-lucide="puzzle"></i><div><b>Google Cloud Next Extended Bangkok '26</b> <span>ADK agents with Skills</span></div></li>
+      </ul>
+      <div class="st"><div class="k">724</div><div class="l"><b>Article readers</b>MCP x Gemini deep dive, Apr 2025</div></div>
+    </article>
+  </div>
+  <footer class="ft"><span>Sources: Advocu GDE profile (attendee, trained and reader counts as logged there), punsiriboo.github.io</span><b></b></footer>
+</section>
+
+<section class="slide s-imp" data-title="Community impact">
+  <style>
+  .s-imp .bd{gap:14px}
+  /* numbers band */
+  .s-imp .band{grid-template-columns:repeat(4,1fr);padding:36px 6px 15px}
+  .s-imp .band .cap{top:13px;left:22px;font-size:12px;opacity:.85}
+  .s-imp .band .cap em{font-style:normal;color:var(--amber)}
+  .s-imp .band>div{text-align:left;padding:2px 30px;position:relative}
+  .s-imp .band .ct{display:flex;align-items:center;gap:9px;font:600 16px/1 Inter;opacity:.95}
+  .s-imp .band .ct svg{width:19px;height:19px;color:var(--amber);stroke-width:2.2}
+  .s-imp .band .k{font-size:48px;line-height:1;margin-top:9px}
+  .s-imp .band .l{font-size:15px;margin-top:5px}
+  /* regional view */
+  .s-imp .geo{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+  .s-imp .gh{display:flex;align-items:baseline;gap:14px}
+  .s-imp .gh .eyebrow{font-size:13px}
+  .s-imp .gh .gl{font-size:15px;color:var(--navy);font-weight:600}
+  .s-imp .gh .nt{margin-left:auto;font-size:13px;color:var(--muted)}
+  .s-imp .gg{flex:1;min-height:0;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;grid-template-rows:1.35fr 1fr;gap:12px}
+  .s-imp .cc{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 18px 13px;display:flex;flex-direction:column;min-height:0;box-shadow:0 14px 30px -26px rgba(27,37,89,.5)}
+  .s-imp .cc.home{grid-row:span 2;border:2px solid var(--orange);background:linear-gradient(180deg,#eef3fc,#e7eefa);padding:16px 20px}
+  .s-imp .ch{display:flex;align-items:center;gap:11px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .s-imp .home .ch{border-bottom-color:#cbd8ee}
+  .s-imp .pin{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+  .s-imp .pin svg{width:17px;height:17px;stroke-width:2.2}
+  .s-imp .home .pin{background:var(--orange)}
+  .s-imp .ch h4{font:800 20px/1.1 'Plus Jakarta Sans',Inter;color:var(--navy);letter-spacing:-.01em}
+  .s-imp .ch small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .s-imp .ch .tag{margin-left:auto;background:var(--orange);color:#fff;font-size:12px}
+  .s-imp .cc ul{list-style:none;display:flex;flex-direction:column;margin-top:4px}
+  .s-imp .cc li{display:flex;align-items:baseline;gap:10px;padding:8px 0;font-size:16px;line-height:1.3;color:var(--ink)}
+  .s-imp .cc li+li{border-top:1px dashed var(--line)}
+  .s-imp .home li{padding:10px 0;font-size:16.5px}
+  .s-imp .home li+li{border-top-color:#cbd8ee}
+  .s-imp .cc li span{flex:1;min-width:0}
+  .s-imp .cc li b{font:800 17px/1 'Plus Jakarta Sans',Inter;color:var(--navy);white-space:nowrap}
+  .s-imp .cc li b em{font:600 12px/1 Inter;font-style:normal;color:var(--blue);margin-left:4px}
+  .s-imp .cc li span small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+  .s-imp .cc .tp{margin-top:auto;padding-top:8px;font-size:14.5px;line-height:1.35;color:var(--muted);display:flex;gap:7px;align-items:flex-start}
+  .s-imp .cc .tp svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--blue)}
+  </style>
+  <header class="hd"><div><h2>Community impact: <span class="hl">I teach AI to developers in 7 countries</span></h2></div></header>
+  <div class="bd">
+    <div class="band a"><span class="cap">LOGGED ON ADVOCU · <em>MAR 2025 – DEC 2026 ONLY</em>, NOT LIFETIME TOTALS</span>
+      <div><div class="ct"><i data-lucide="mic"></i>21 talks</div><div class="k">4.4K</div><div class="l">attendees</div></div>
+      <div><div class="ct"><i data-lucide="wrench"></i>12 workshops</div><div class="k o">881</div><div class="l">developers trained hands-on</div></div>
+      <div><div class="ct"><i data-lucide="pen-line"></i>12 articles</div><div class="k">4.3K</div><div class="l">readers</div></div>
+      <div><div class="ct"><i data-lucide="youtube"></i>4 YouTube videos</div><div class="k">1.4K</div><div class="l">views</div></div>
+    </div>
+
+    <div class="geo">
+      <div class="gh"><span class="eyebrow">Reach across Asia · 7 countries</span><span class="nt">Selected events · number = people in the room, <b>trained</b> = hands-on workshop</span></div>
+      <div class="gg">
+        <div class="cc home">
+          <div class="ch"><span class="pin"><i data-lucide="home"></i></span><div><h4>Thailand</h4><small>Bangkok · Phitsanulok</small></div><span class="tag">Home base</span></div>
+          <ul>
+            <li><span>LINE Thailand Developer Conference 2024<small>Talk · Nov 2024</small></span><b>800</b></li>
+            <li><span>GDG DevFest Bangkok 2024<small>Talk · Nov 2024</small></span><b>150</b></li>
+            <li><span>GDG on Campus Chulalongkorn 2026<small>Workshop · Mar 2026</small></span><b>112<em>trained</em></b></li>
+            <li><span>GDG DevFest Bangkok 2026<small>Workshop · Nov 2026</small></span><b>100<em>trained</em></b></li>
+            <li><span>Google Cloud Next Extended Bangkok '26<small>Workshop · Jul 2026</small></span><b>100<em>trained</em></b></li>
+            <li><span>Vibe coding with Gemini, Phitsanulok<small>Workshop · Sep 2026</small></span><b>100<em>trained</em></b></li>
+          </ul>
+          <p class="tp"><i data-lucide="sparkles"></i>Retail chatbots on LINE, AI agents with MCP, ADK and A2A, vibe coding with Gemini</p>
+        </div>
+        <div class="cc">
+          <div class="ch"><span class="pin"><i data-lucide="map-pin"></i></span><div><h4>Laos</h4><small>Vientiane</small></div></div>
+          <ul>
+            <li><span>GDG DevFest Vientiane 2026<small>Talk · Dec 2026</small></span><b>200</b></li>
+            <li><span>Build with AI Vientiane 2025<small>May 2025</small></span><b>100</b></li>
+          </ul>
+          <p class="tp"><i data-lucide="sparkles"></i>AI agents with Agents CLI; multimodal RAG with Gemini</p>
+        </div>
+        <div class="cc">
+          <div class="ch"><span class="pin"><i data-lucide="map-pin"></i></span><div><h4>China</h4><small>Shanghai · Chengdu</small></div></div>
+          <ul>
+            <li><span>GDG DevFest Shanghai 2026<small>Talk · Nov 2026</small></span><b>300</b></li>
+            <li><span>Gemma and ADK, Chengdu<small>Workshop · Nov 2026</small></span><b>60<em>trained</em></b></li>
+          </ul>
+          <p class="tp"><i data-lucide="sparkles"></i>AI agents with ADK, Memory Bank and Gemma</p>
+        </div>
+        <div class="cc">
+          <div class="ch"><span class="pin"><i data-lucide="map-pin"></i></span><div><h4>Malaysia</h4><small>Kuala Lumpur · Johor Bahru</small></div></div>
+          <ul>
+            <li><span>Build with AI UTM Johor Bahru<small>Apr 2025</small></span><b>200</b></li>
+            <li><span>GDG Cloud KL Build with AI<small>Apr 2025</small></span><b>100</b></li>
+            <li><span>Build with AI UPM<small>May 2025</small></span><b>100</b></li>
+          </ul>
+          <p class="tp"><i data-lucide="sparkles"></i>Multimodal RAG and 2D spatial understanding with Gemini</p>
+        </div>
+        <div class="cc">
+          <div class="ch"><span class="pin"><i data-lucide="map-pin"></i></span><div><h4>Vietnam</h4><small>Da Nang</small></div></div>
+          <ul>
+            <li><span>Build with AI Da Nang 2026<small>Workshop · Apr 2026</small></span><b>80<em>trained</em></b></li>
+          </ul>
+          <p class="tp"><i data-lucide="sparkles"></i>Vibe coding with Gemini in AI Studio, deployed to Cloud Run</p>
+        </div>
+        <div class="cc">
+          <div class="ch"><span class="pin"><i data-lucide="map-pin"></i></span><div><h4>Indonesia</h4><small>Jakarta</small></div></div>
+          <ul>
+            <li><span>DevFest Cloud Jakarta 2025<small>Talk · Nov 2025</small></span><b>450</b></li>
+          </ul>
+          <p class="tp"><i data-lucide="sparkles"></i>AI agents in ADK with the MCP Toolset</p>
+        </div>
+        <div class="cc">
+          <div class="ch"><span class="pin"><i data-lucide="map-pin"></i></span><div><h4>Philippines</h4><small>Manila</small></div></div>
+          <ul>
+            <li><span>Google I/O Extended Manila<small>Talk · Jul 2025</small></span><b>200</b></li>
+          </ul>
+          <p class="tp"><i data-lucide="sparkles"></i>A travel agent with MCP Toolbox for Databases and ADK</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <footer class="ft"><span>Sources: Advocu GDE profile counters and activity list (read 10 Dec 2026, member since Mar 2025); 2024 events from punsiriboo.github.io</span><b></b></footer>
+</section>
+
+<section class="slide s-pw" data-title="On stage across Asia">
+  <style>
+  .s-pw .pw{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:12px}
+  .s-pw .pw figure{position:relative;border-radius:14px;overflow:hidden;background:#0c1330;box-shadow:0 16px 34px -24px rgba(27,37,89,.7)}
+  .s-pw .pw figure.big{grid-column:span 2;grid-row:span 2}
+  .s-pw .pw img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+  .s-pw .pw figure:hover img{transform:scale(1.04)}
+  .s-pw .pw figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(6,10,28,.86) 100%)}
+  .s-pw .pw figcaption{position:absolute;z-index:2;left:14px;right:14px;bottom:11px;color:#fff}
+  .s-pw .pw figcaption b{display:block;font:700 15.5px/1.25 'Plus Jakarta Sans',Inter}
+  .s-pw .pw figcaption small{display:flex;align-items:center;gap:6px;font:500 12.5px/1.3 Inter;opacity:.88;margin-top:3px}
+  .s-pw .pw figcaption small svg{width:13px;height:13px}
+  .s-pw .pw figure.big figcaption{left:22px;bottom:18px}
+  .s-pw .pw figure.big figcaption b{font-size:24px}
+  .s-pw .pw figure.big figcaption small{font-size:14.5px}
+  .s-pw .pw .ct{position:absolute;z-index:2;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--navy);border-radius:999px;padding:4px 10px;font:700 12px Inter;letter-spacing:.04em}
+  </style>
+  <header class="hd"><div><h2>On stage across Asia: <span class="hl">real rooms, real developers</span></h2></div></header>
+  <div class="bd">
+    <div class="pw">
+      <figure class="big a z"><img src="images/events/2026-12-devfest-vientiane.jpg" alt="Punsiri on stage at GDG DevFest Vientiane 2026"><span class="ct">LAOS</span><figcaption><b>GDG DevFest Vientiane 2026</b><small><i data-lucide="mic"></i>From Prompt to Production with Google Agents CLI · Dec 2026</small></figcaption></figure>
+      <figure class="a"><img src="images/events/2026-11-devfest-shanghai.jpg" alt="GDG DevFest Shanghai 2026"><span class="ct">CHINA</span><figcaption><b>GDG DevFest Shanghai 2026</b><small><i data-lucide="mic"></i>ADK and Memory Bank · Nov 2026</small></figcaption></figure>
+      <figure class="a"><img src="images/events/2026-11-chengdu-gemma-adk.jpg" alt="Gemma and ADK workshop in Chengdu"><span class="ct">CHINA</span><figcaption><b>Gemma and ADK workshop, Chengdu</b><small><i data-lucide="wrench"></i>Workshop · Nov 2026</small></figcaption></figure>
+      <figure class="a"><img src="images/events/2025-11-devfest-cloud-jakarta.jpg" alt="DevFest Cloud Jakarta 2025"><span class="ct">INDONESIA</span><figcaption><b>DevFest Cloud Jakarta 2025</b><small><i data-lucide="mic"></i>AI agents in ADK with MCP · Nov 2025</small></figcaption></figure>
+      <figure class="a"><img src="images/events/2025-07-io-extended-manila.jpg" alt="Google I/O Extended Manila 2025"><span class="ct">PHILIPPINES</span><figcaption><b>Google I/O Extended Manila 2025</b><small><i data-lucide="mic"></i>Travel agent with MCP Toolbox · Jul 2025</small></figcaption></figure>
+      <figure class="a"><img src="images/events/2025-04-build-with-ai-utm.jpg" alt="Build with AI UTM Johor Bahru 2025"><span class="ct">MALAYSIA</span><figcaption><b>Build with AI, UTM Johor Bahru</b><small><i data-lucide="mic"></i>Multimodal RAG with Gemini · Apr 2025</small></figcaption></figure>
+      <figure class="a"><img src="images/events/2025-09-adk-line-bot-mcp-talk.jpg" alt="ADK and LINE Bot MCP Server talk"><span class="ct">THAILAND</span><figcaption><b>ADK x LINE Bot MCP Server</b><small><i data-lucide="mic"></i>1.2K attendees · Sep 2025</small></figcaption></figure>
+      <figure class="a"><img src="images/events/2025-03-line-dev-meetup-6.jpg" alt="LINE DEV Meetup #6"><span class="ct">THAILAND</span><figcaption><b>LINE DEV Meetup #6</b><small><i data-lucide="mic"></i>Agentic AI with LINE · Mar 2025</small></figcaption></figure>
+      <figure class="a"><img src="images/events/2026-03-chula-gsoc-vibe-code.jpg" alt="GSoC x Build with AI at Chulalongkorn"><span class="ct">THAILAND</span><figcaption><b>GDG on Campus Chulalongkorn</b><small><i data-lucide="wrench"></i>Vibe Code with Gemini · Mar 2026</small></figcaption></figure>
+    </div>
+  </div>
+  <footer class="ft"><span>Photos: activity reports on the Advocu GDE profile</span><b></b></footer>
+</section>
+
+<!-- 5 HOW I WORK -->
+<section class="slide s-how" data-title="How I work">
+  <style>
+  .s-how .bd{gap:16px}
+  .s-how .flow{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto 1fr auto;column-gap:34px;position:relative}
+  .s-how .stg{grid-row:1/-1;display:grid;grid-template-rows:subgrid;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 36px -24px rgba(27,37,89,.5);padding:0 0 14px;min-height:0}
+  .s-how .stg::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:6px;border-radius:16px 16px 0 0;background:var(--c)}
+  .s-how .stg.c1{--c:var(--navy)}.s-how .stg.c2{--c:var(--blue)}.s-how .stg.c3{--c:var(--purple)}.s-how .stg.c4{--c:var(--steel)}.s-how .stg.c5{--c:var(--orange)}
+  .s-how .stg.c5{border:2px solid var(--orange);background:linear-gradient(180deg,#fffaf3,#fff 40%);padding-bottom:13px}
+  .s-how .stg.c5::before{left:-2px;right:-2px;top:-2px}
+  .s-how .sh{display:flex;align-items:center;gap:12px;padding:20px 18px 0}
+  .s-how .sh .ic{width:46px;height:46px;background:var(--c)}
+  .s-how .sh .ic svg{width:22px;height:22px}
+  .s-how .no{font:800 12px/1 Inter;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .s-how .no b{display:block;font:800 28px/1 'Plus Jakarta Sans',Inter;letter-spacing:-.02em;color:var(--c);margin-top:3px}
+  .s-how .stg.c4 .no b{color:var(--blue)}
+  .s-how h4{font:800 22px/1.18 'Plus Jakarta Sans',Inter;letter-spacing:-.015em;color:var(--navy);padding:16px 18px 0;align-self:end}
+  .s-how .do{font-size:16.5px;line-height:1.45;color:#2f3a5c;padding:9px 18px 0;text-wrap:pretty}
+  .s-how .tools{grid-row:4;display:flex;flex-wrap:wrap;align-content:flex-start;gap:7px;padding:14px 18px 0}
+  .s-how .tl{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font:600 13.5px/1.1 Inter;color:var(--navy);white-space:nowrap}
+  .s-how .tl img{width:20px;height:20px;object-fit:contain;display:block}
+  .s-how .tl svg{width:16px;height:16px;color:var(--blue);stroke-width:2.2}
+  .s-how .pf{grid-row:5;margin:14px 14px 0;background:var(--sky);border-radius:12px;padding:13px 14px 14px;border-left:4px solid var(--c);display:flex;flex-direction:column}
+  .s-how .pf .eyebrow{font-size:12px;letter-spacing:.16em;margin-bottom:7px}
+  .s-how .pf b{display:block;text-wrap:balance;font:700 15.5px/1.3 Inter;color:var(--ink)}
+  .s-how .pf small{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:4px}
+  .s-how .pf p{font-size:14.5px;line-height:1.42;color:#2f3a5c;margin:9px 0 12px;text-wrap:pretty}
+  .s-how .pf .tag{margin-top:auto;align-self:flex-start;background:#fff;font-size:13px;padding:4px 9px}
+  .s-how .pf .tag.q{background:transparent;color:var(--muted);font-weight:500;padding:0;margin-top:auto}
+  .s-how .stg.c5 .pf{background:#fff1e0}
+  .s-how .nb{white-space:nowrap}
+  .s-how .ar{position:absolute;left:-30px;top:31px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);box-shadow:0 6px 14px -8px rgba(27,37,89,.5);z-index:2}
+  .s-how .ar svg{width:16px;height:16px;stroke-width:2.6}
+  .s-how .band{grid-template-columns:repeat(3,1fr);padding:28px 10px 14px}
+  .s-how .band>div{display:flex;align-items:center;gap:14px;text-align:left;padding:2px 26px}
+  .s-how .band .pi{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+  .s-how .band .pi svg{width:22px;height:22px;color:var(--amber)}
+  .s-how .band .pk{font:800 22px/1.15 'Plus Jakarta Sans',Inter;letter-spacing:-.01em}
+  .s-how .band .l{font-size:14.5px;margin-top:4px;line-height:1.35;opacity:.88}
+  </style>
+  <header class="hd"><div><h2>How I work: <span class="hl">from clean data to a tested agent customers use</span></h2></div></header>
+  <div class="bd">
+    <div class="flow">
+      <div class="stg c1 k1 a">
+        <div class="sh"><span class="ic"><i data-lucide="database"></i></span><span class="no">Step<b>01</b></span></div>
+        <h4>Start from the data</h4>
+        <p class="do">I build the pipelines that make data ready for AI: for model training and for GenAI retrieval.</p>
+        <div class="tools"><span class="tl"><img src="images/gcp/bigquery.svg" alt="">BigQuery</span><span class="tl"><i data-lucide="workflow"></i>Airflow</span><span class="tl"><i data-lucide="shield-check"></i>Data quality</span></div>
+        <div class="pf"><div class="eyebrow">Proof</div><b>Data Quality Assurance in Apache Airflow</b><small>Data TH live · <span class="nb">Oct 2024</span></small><p>Quality checks run inside the pipeline, before any model sees the data.</p><span class="tag">Also: Airflow 101, Data Rockie</span></div>
+      </div>
+      <div class="stg c2 k2 a">
+        <span class="ar"><i data-lucide="chevron-right"></i></span>
+        <div class="sh"><span class="ic"><i data-lucide="zap"></i></span><span class="no">Step<b>02</b></span></div>
+        <h4>Prototype fast with AI</h4>
+        <p class="do">I use AI coding tools to get from an idea to a first working version quickly.</p>
+        <div class="tools"><span class="tl"><img src="images/gcp/gemini.svg" alt="">Google AI Studio</span><span class="tl"><img src="images/gcp/gemini.svg" alt="">Gemini Code Assist</span><span class="tl"><img src="images/logos/antigravity.png" alt="">Antigravity</span></div>
+        <div class="pf"><div class="eyebrow">Proof</div><b>Vibe Code with Gemini in Google AI Studio</b><small>Workshops in Bangkok, Phitsanulok and Da Nang · 2026</small><p>In Da Nang: a Snake &amp; Beats app, deployed to Cloud Run.</p><span class="tag">Also: Gemini Code Assist talk</span></div>
+      </div>
+      <div class="stg c3 k3 a">
+        <span class="ar"><i data-lucide="chevron-right"></i></span>
+        <div class="sh"><span class="ic"><i data-lucide="bot"></i></span><span class="no">Step<b>03</b></span></div>
+        <h4>Build agents on open standards</h4>
+        <p class="do">I build agents with ADK and connect them through MCP and A2A, with memory and skills.</p>
+        <div class="tools"><span class="tl"><img src="images/gcp/adk.png" alt="">ADK</span><span class="tl"><i data-lucide="plug"></i>MCP</span><span class="tl"><i data-lucide="arrow-left-right"></i>A2A</span><span class="tl"><i data-lucide="brain"></i>Memory Bank</span><span class="tl"><i data-lucide="puzzle"></i>Skills</span></div>
+        <div class="pf"><div class="eyebrow">Proof</div><b>Build a Travel Agent with MCP Toolbox and ADK</b><small>Google I/O Extended Manila · <span class="nb">Jul 2025</span></small><p>An ADK agent that gets its data through MCP Toolbox for Databases.</p><span class="tag">Also: MCP + A2A workshop</span></div>
+      </div>
+      <div class="stg c4 k4 a">
+        <span class="ar"><i data-lucide="chevron-right"></i></span>
+        <div class="sh"><span class="ic"><i data-lucide="rocket"></i></span><span class="no">Step<b>04</b></span></div>
+        <h4>Evaluate, then deploy</h4>
+        <p class="do">I scaffold, test and evaluate an agent before it ships, so a prompt becomes a running service.</p>
+        <div class="tools"><span class="tl"><i data-lucide="terminal"></i>Agents CLI</span><span class="tl"><img src="images/gcp/cloud_run.svg" alt="">Cloud Run</span><span class="tl"><img src="images/logos/antigravity.png" alt="">Antigravity</span></div>
+        <div class="pf"><div class="eyebrow">Proof</div><b>From Prompt to Production with Google Agents CLI</b><small>GDG DevFest Vientiane 2026 · <span class="nb">Dec 2026</span></small><p>From a plain-language requirement to a tested, evaluated agent, ready to deploy.</p><span class="tag">Also: Agents CLI article</span></div>
+      </div>
+      <div class="stg c5 k5 a">
+        <span class="ar"><i data-lucide="chevron-right"></i></span>
+        <div class="sh"><span class="ic"><i data-lucide="message-circle"></i></span><span class="no">Step<b>05</b></span></div>
+        <h4>Ship it on LINE</h4>
+        <p class="do">Thai customers already use LINE. At work I build retail chatbots that connect LINE with Vertex AI.</p>
+        <div class="tools"><span class="tl"><img src="images/logos/line.svg" alt="">LINE</span><span class="tl"><img src="images/gcp/vertex_ai.svg" alt="">Vertex AI</span><span class="tl"><img src="images/gcp/gemini.svg" alt="">Gemini</span></div>
+        <div class="pf"><div class="eyebrow">Proof</div><b>LINE Messaging API x Vertex AI Agent Builder</b><small>Medium article · <span class="nb">Nov 2024</span></small><p>How I put a Vertex AI agent behind a LINE chatbot. Read by 827 people.</p><span class="tag">Also: price-compare LINE bot</span></div>
+      </div>
+    </div>
+    <div class="band prin a"><span class="cap">WORKING PRINCIPLES</span>
+      <div><span class="pi"><i data-lucide="sparkles"></i></span><div><div class="pk">Use AI to build AI</div><div class="l">Gemini Code Assist for data, Agents CLI for agents.</div></div></div>
+      <div><span class="pi"><i data-lucide="split"></i></span><div><div class="pk">Not every message needs an LLM</div><div class="l">Simple intents skip the LLM in my hybrid LINE bot.</div></div></div>
+      <div><span class="pi"><i data-lucide="share-2"></i></span><div><div class="pk">Share the build</div><div class="l">Slides on Speaker Deck, code on GitHub.</div></div></div>
+    </div>
+  </div>
+  <footer class="ft"><span>Sources: Advocu GDE profile (reader count as logged there), punsiriboo.github.io, medium.com/@punsiriboonyakiat</span><b></b></footer>
+</section>
+
+<!-- LAST THANK YOU -->
+<section class="slide s-ty" data-title="Thank you">
+  <style>
+  .s-ty{padding:0;align-items:center;justify-content:center;text-align:center;background:radial-gradient(900px 600px at 20% 25%,#e8f3ff,transparent 60%),radial-gradient(800px 500px at 85% 90%,#f0ecff,transparent 60%),#fff}
+  .s-ty .tyc{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+  .s-ty h1{font:800 120px/1 'Plus Jakarta Sans',Inter;letter-spacing:-.03em;margin:0 0 18px;background:linear-gradient(90deg,#0aa6f5,#0a4ff0 55%,#5b2df5);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:8px}
+  .s-ty .tysub{font:500 26px/1.4 Inter;color:var(--muted)}
+  .s-ty .tylinks{margin-top:34px;display:grid;grid-template-columns:repeat(2,auto);gap:12px 16px;justify-content:center}
+  .s-ty .tylinks span{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font:600 17px Inter;color:var(--navy);box-shadow:0 10px 24px -18px rgba(27,37,89,.5)}
+  .s-ty .tylinks svg{width:18px;height:18px;color:var(--blue)}
+  .s-ty .typres{margin-top:40px;display:flex;align-items:center;gap:14px;text-align:left}
+  .s-ty .typres img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px #0a8ff0,0 6px 18px rgba(27,37,89,.18)}
+  .s-ty .typres b{display:block;font:700 18px Inter;color:var(--ink)}
+  .s-ty .typres small{font:500 15px Inter;color:var(--muted)}
+  </style>
+  <div class="blob" style="width:420px;height:420px;background:#b8dcff;left:-120px;top:-100px"></div>
+  <div class="blob" style="width:380px;height:380px;background:#d9ccff;right:-100px;bottom:-120px;animation-delay:-4s"></div>
+  <div class="tyc">
+    <h1 class="a">Thank you</h1>
+    <div class="tysub a">Questions and discussion</div>
+    <div class="tylinks a">
+      <span><i data-lucide="globe"></i>punsiriboo.github.io</span>
+      <span><i data-lucide="github"></i>github.com/punsiriboo</span>
+      <span><i data-lucide="presentation"></i>speakerdeck.com/punsiriboo</span>
+      <span><i data-lucide="pen-line"></i>medium.com/@punsiriboonyakiat</span>
+    </div>
+    <div class="typres a"><img src="images/profile.jpeg" alt="Punsiri Boonyakiat"><div><b>Punsiri Boonyakiat</b><small>Google Developer Expert, AI · LINE API Expert</small></div></div>
+  </div>
+</section>
+
+
+</div></div>
+
+<div id="ctrl"><button id="bPrev" title="Previous (←)">‹</button><span class="cnt" id="cnt" title="Slide list">1 / 27</span><button id="bNext" title="Next (→)">›</button><button id="bOv" title="All slides (O)">▦</button><button id="bFs" title="Fullscreen (F)">⛶</button><button id="bNotes" title="Speaker notes (N)"><i data-lucide="sticky-note"></i></button></div>
+<div id="ov" class="static"><div class="ovh"><span>All slides</span><button id="ovX" title="Close (Esc)">✕</button></div><div class="ovg"></div></div>
+<div id="menu"></div>
+
+<!-- speaker-notes:start -->
+<script>window.SPEAKER_NOTES_EMBEDDED={"_readme": ["Speaker notes for slide/slide.html, generated by prep/build.py from prep/parts/*.notes.json. Edit the parts, then run build.py."], "slides": [{"title": "Punsiri Boonyakiat", "minutes": 0.5, "say": ["Hi, I'm Punsiri, Beat for short.", "In one line: I build data and AI that real customers use, and then I teach other developers to do the same.", "I'm a Google Developer Expert in AI and a LINE API Expert, and my day job is Lead Data Engineer at Central Food Retail Group.", "In the next few minutes: who I am, what stands out, the impact in the community, and how I work."], "how": ["Smile, slow down on the one-line summary.", "Don't read the agenda; just name the four parts."]}, {"title": "Who I am", "minutes": 1, "say": ["I'm a data engineer first. At Central Food Retail Group, one of Thailand's largest supermarket chains, I lead data engineering in the Data Analytics, Innovation and AI team.", "My job is to build the pipelines that feed AI: data for training models and data for generative AI search. A key project is connecting the LINE Messaging API with Vertex AI for retail chatbots.", "Outside work I'm a Google Developer Expert in AI and a LINE API Expert, and I'm a certified Google Cloud Professional Data Engineer.", "Over five years in data and AI. By my own count, my talks have reached more than 70,000 developers since 2021. I've written about data and AI since 2019. And I'm a mom, which keeps me practical about time."], "how": ["Point to the photo: LINE Thailand Developer Conference 2024.", "Say \"by my own count\" for the 70K; it is self-reported.", "Keep the four roles short; the next slides go deeper."]}, {"title": "Where I work", "minutes": 1, "say": ["This is where I work: Central Retail, which runs Tops, the largest supermarket chain in Thailand.", "Google Cloud published our story. Chefbot on the Tops LINE account turns a recipe into a shopping list, matched to over 50,000 Tops products.", "Visual search with Vertex AI Search cut personal shoppers' search time by 94%, from 32 minutes to one or two, with a 10% conversion uplift. Product descriptions are up to 50% faster.", "New AI use cases now launch in two months instead of six.", "[click] My part is the data and the channel: I lead data engineering in the Data Analytics, Innovation and AI team, building the pipelines AI runs on and LINE plus Vertex AI chatbots for retail."], "how": ["These are company results from the Google Cloud case study, not personal figures. Say 'we' or 'Central Retail', not 'I'.", "Before presenting, confirm which of these projects you personally worked on and adjust the last line if needed."]}, {"title": "Tops AI chatbot", "minutes": 1, "say": ["After Chef Bot, Tops launched its next AI chatbot with Google Cloud on 3 December 2025. It's called Chat with Topster, inside the TOPS app and TOPS ONLINE.", "The new part is number two: real-time stock check. Before you drive to the store, you ask if the product is there, and it answers for your nearest branch.", "It also helps 24/7 with common questions, finds the nearest store, and tracks your order.", "It's built on Google Cloud Conversational Agents, formerly Dialogflow CX, and it understands casual Thai and regional dialects.", "[click] The hard part is data: connecting backend stock and order data to the conversation, fast, for thousands of chats at once. That's the work of our Data Analytics and AI team at Central Food Retail. Next comes personalized shopping, linked to the loyalty program."], "how": ["Point at each phone as you say its number; pause on number 2.", "These are company results from Tops' own news release. Before presenting, confirm your personal role in this project and adjust the last line if needed."]}, {"title": "What stands out", "minutes": 1.5, "say": ["So what makes me different? Four things.", "First, I start from the data. I'm a data engineer who builds with AI, so pipelines come first and the AI sits on top.", "I teach that path end to end, from Airflow and BigQuery to Vertex AI. My article on Gemini Code Assist for data engineers has 804 readers.", "[click] Second, I bring Google AI into LINE, where Thai customers already chat.", "From retail chatbots to LINE MINI Apps. My talk on ADK and the LINE Bot MCP Server drew 1,200 people.", "[click] Third, I teach by building. Most of my sessions are code-alongs, and people leave with a working app.", "At Build with AI Bangkok 2026, 157 people built an MCP server, an ADK agent and an A2A server with me in one workshop.", "[click] Fourth, I stay early on the newest Google AI stack: ADK, MCP, A2A, Memory Bank, Skills, Gemma.", "I wrote an MCP deep dive in April 2025, and 724 people have read it."], "how": ["One card per click; say the bold claim first, then one proof point. Don't read every line.", "Point to the logos on each card when you name the technology.", "Keep the numbers brief; the next slide covers community totals."]}, {"title": "Community impact", "minutes": 1, "say": ["These are the numbers logged on my Advocu profile since I joined in March 2025. So this is the recent period, not my whole history.", "21 talks with 4,400 attendees. 12 hands-on workshops, where 881 developers built something themselves. 12 articles with 4,300 readers, and four YouTube videos.", "Thailand is home base: 800 people at LINE Thailand Developer Conference, DevFest Bangkok, and workshops from Bangkok to Phitsanulok.", "[click] And it is not only Thailand. I have spoken in seven countries across Asia: Laos, China, Malaysia, Vietnam, Indonesia and the Philippines.", "Outside Thailand, the biggest rooms on this map were 450 people in Jakarta and 300 in Shanghai.", "But the number I care about most is 881 trained, because those people went home with something they built."], "how": ["Say clearly that the band shows Advocu numbers since March 2025, not lifetime totals.", "Let the numbers band sit for a moment, then talk about Thailand.", "On the click, sweep across the six other countries; don't read every event."]}, {"title": "On stage across Asia", "minutes": 0.5, "say": ["These are the rooms behind those numbers.", "DevFest Vientiane in December, DevFest Shanghai and a Gemma workshop in Chengdu, DevFest Cloud Jakarta, I/O Extended Manila, Build with AI in Malaysia, and at home in Bangkok.", "What I love most is the hands-on part: people leave with something they built."], "how": ["Don't describe every photo; let the wall speak for a few seconds.", "Point at the big photo first."]}, {"title": "How I work", "minutes": 1.5, "say": ["This is how I take an AI idea from the data to something customers use.", "It always starts from the data. At work I build the pipelines that make data ready for AI. Quality checks run inside the pipeline, and I've given a whole talk on data quality in Airflow.", "[click] Then I prototype fast. Google AI Studio, Gemini Code Assist and Antigravity get me to a first working version quickly. In Da Nang, a room built and deployed a small app to Cloud Run with me.", "[click] When the idea needs to act, I build an agent with ADK, connected through open standards like MCP and A2A. In Manila I showed a travel agent that reads its data through MCP Toolbox for Databases.", "[click] Before anything ships, I test and evaluate it. With Agents CLI a plain-language requirement becomes a tested, evaluated agent, ready to deploy. That was my talk at GDG DevFest Vientiane in December 2026.", "[click] Then I put it where customers already are. In Thailand, that's LINE. My article on connecting LINE with Vertex AI Agent Builder has 827 readers.", "[click] Three principles run through all of it. Use AI to build AI. Not every message needs an LLM: my hybrid LINE chatbot answers simple intents without one. And share the build: slides and code are public, so anyone can repeat it."], "how": ["Walk left to right with your hand; one stage per click.", "Give one proof per stage, not the whole story. The audience can read the tools.", "Pause on the principles band; it's the takeaway."]}, {"title": "Thank you", "minutes": 0.5, "say": ["Thank you. Everything I mentioned, slides, code and articles, is on my website and GitHub.", "Happy to take questions."], "how": ["Leave this slide up during Q&A."]}]};</script>
+<!-- speaker-notes:end -->
+<script>
+(function(){
+if(/static/.test(location.search))document.documentElement.classList.add('static');
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length;
+let cur=0;
+const BRAND='<div class="brand"><div><b>Punsiri <i>Boonyakiat</i></b><small>Google Developer Expert, AI</small></div></div>';
+document.querySelectorAll('.hd').forEach(h=>h.insertAdjacentHTML('beforeend',BRAND));
+slides.forEach((s,i)=>{
+  const f=s.querySelector('.ft > b'); if(f) f.textContent=i+1;
+  const els=[...s.querySelectorAll('.a, .tbl tbody tr')];
+  const step=Math.min(.06,1.7/Math.max(els.length,1));
+  els.forEach((el,k)=>{ if(!el.style.getPropertyValue('--d')) el.style.setProperty('--d',(0.12+k*step).toFixed(3)+'s'); });
+});
+
+/* ---------- charts ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(svg,tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;svg.appendChild(e);return e;}
+// stacked bar
+(function(){const s=document.getElementById('chBar');if(!s)return;
+  const y=v=>228-v*5.2;
+  for(let v=-10;v<=40;v+=5){el(s,'line',{x1:50,x2:545,y1:y(v),y2:y(v),stroke:v===0?'#8090b0':'#e3e8f2','stroke-width':v===0?1.5:1});el(s,'text',{x:42,y:y(v)+4,'text-anchor':'end'},v);}
+  const data=[['Conservative',6.9,4.4,-7.1],['Base',11.0,11.2,-6.0],['Upside',14.5,20.3,-5.3]];
+  data.forEach((d,i)=>{const cx=135+i*165,w=86,x=cx-w/2,dl=.5+i*.25;
+    el(s,'rect',{x,y:y(d[1]),width:w,height:d[1]*5.2,fill:'#1b2559',class:'gy',style:`--d:${dl}s`});
+    el(s,'rect',{x,y:y(d[1]+d[2]),width:w,height:d[2]*5.2,fill:'#7397c2',class:'gy',style:`--d:${dl+.45}s`});
+    el(s,'rect',{x,y:228,width:w,height:-d[3]*5.2,fill:'#c9d7ec',class:'gy neg',style:`--d:${dl+.2}s`});
+    el(s,'text',{x:cx,y:y(d[1]/2)+5,'text-anchor':'middle',class:'lbl fade',style:`--d:${dl+.9}s`},d[1].toFixed(1));
+    el(s,'text',{x:cx,y:y(d[1]+d[2]/2)+5,'text-anchor':'middle',class:'lbl fade',style:`--d:${dl+1.2}s`},d[2].toFixed(1));
+    el(s,'text',{x:cx,y:228-d[3]*2.6+5,'text-anchor':'middle',class:'fade',style:`--d:${dl+1}s;font-weight:700;fill:#1b2559;font-size:14px`},d[3].toFixed(1));
+    el(s,'text',{x:cx,y:300,'text-anchor':'middle',style:'font-size:13px;fill:#1b2559;font-weight:600'},d[0]);
+  });
+  [['#1b2559','Cost-to-serve savings'],['#7397c2','Revenue-driven EBITDA'],['#c9d7ec','Run cost (−)']].forEach((l,i)=>{const x=70+i*170;el(s,'rect',{x,y:316,width:12,height:12,fill:l[0]});el(s,'text',{x:x+18,y:326,style:'font-size:12.5px;fill:#1b2559;font-weight:600'},l[1]);});
+})();
+// J-curve
+(function(){const s=document.getElementById('chJ');if(!s)return;
+  const X=m=>55+m*18.5,Y=v=>22+(25-v)*10.4;
+  for(let v=-5;v<=25;v+=5){el(s,'line',{x1:55,x2:610,y1:Y(v),y2:Y(v),stroke:v===0?'#8090b0':'#e3e8f2','stroke-width':v===0?1.5:1});el(s,'text',{x:46,y:Y(v)+4,'text-anchor':'end'},v);}
+  for(let m=0;m<=30;m+=3)el(s,'text',{x:X(m),y:352,'text-anchor':'middle'},m);
+  el(s,'text',{x:332,y:372,'text-anchor':'middle',style:'font-weight:700;fill:#1b2559'},'Month');
+  const up=[[0,0],[3,-1.5],[6,-1.2],[9,1],[12,5.3],[15,13.4],[18,20.4],[20,24.5],[20.6,25]];
+  const base=[[0,0],[3,-1.8],[6,-2.3],[9,-1.8],[12,-.04],[13,.7],[15,4.4],[18,8.4],[21,12.5],[24,16.6],[27,20.5],[30,24.4]];
+  const con=[[0,0],[3,-2],[6,-3.4],[9,-4.3],[12,-4.5],[15,-3.5],[18,-2.4],[21,-1.3],[24,-.2],[25,.1],[27,.7],[30,1.8]];
+  const P=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  el(s,'path',{d:P(con),fill:'none',stroke:'#8a93a8','stroke-width':3,'stroke-dasharray':'8 6',class:'fade',style:'--d:.5s'});
+  el(s,'path',{d:P(up),fill:'none',stroke:'#7f8fb0','stroke-width':3.5,pathLength:1,class:'draw',style:'--d:.4s'});
+  el(s,'path',{d:P(base),fill:'none',stroke:'#1b2559','stroke-width':5,pathLength:1,class:'draw',style:'--d:.7s'});
+  [[9,'#7f8fb0',1.6],[13,'#1b2559',2.2],[25,'#8a93a8',2.6]].forEach(p=>{const c=el(s,'circle',{cx:X(p[0]),cy:Y(0),r:7,fill:'#f28c28',stroke:'#fff','stroke-width':2.5,class:'fade',style:`--d:${p[2]}s`});});
+  const g=el(s,'g',{class:'fade',style:'--d:1.4s'});
+  el(g,'rect',{x:100,y:30,width:330,height:30,rx:5,fill:'#f28c28'});
+  el(g,'text',{x:265,y:50,'text-anchor':'middle',style:'fill:#fff;font-weight:700;font-size:13px'},'Payback: upside m9 · base m13 · conservative m25');
+  el(g,'text',{x:100,y:84,style:'fill:#3d6b9e;font-weight:700;font-size:12.5px'},'Upside exits at m21 → $49.7M by m30');
+  [['#7f8fb0','Upside',''],['#1b2559','Base',''],['#8a93a8','Conservative','6 4']].forEach((l,i)=>{const x=150+i*130;el(s,'line',{x1:x,x2:x+28,y1:392,y2:392,stroke:l[0],'stroke-width':4,'stroke-dasharray':l[2]});el(s,'text',{x:x+36,y:396,style:'font-size:12.5px;fill:#1b2559;font-weight:600'},l[1]);});
+})();
+// tornado
+(function(){const s=document.getElementById('chT');if(!s)return;
+  const cx=355,k=30.5,X=v=>cx+v*k;
+  for(let v=-6;v<=6;v+=2){el(s,'line',{x1:X(v),x2:X(v),y1:10,y2:300,stroke:v===0?'#8090b0':'#e3e8f2','stroke-width':v===0?1.5:1});el(s,'text',{x:X(v),y:318,'text-anchor':'middle'},v);}
+  const d=[['Deflection (addressable)',-1.5,1.5],['AHT reduction',-1.7,1.4],['AOV',-1.7,1.6],['EBITDA flow-through',-2.3,2.2],['AI unit cost (tokens)',-3,1.5],['Contact rate',-2.7,2.6],['Conversion uplift',-4.7,4.6]];
+  d.forEach((r,i)=>{const y=22+i*40,dl=.5+i*.12;
+    el(s,'text',{x:170,y:y+18,'text-anchor':'end',style:'font-weight:600;fill:#1b2559;font-size:12.5px'},r[0]);
+    el(s,'rect',{x:cx,y:y,width:r[2]*k,height:15,fill:'#3d6b9e',class:'gx',style:`--d:${dl}s`});
+    el(s,'rect',{x:X(r[1]),y:y+16,width:-r[1]*k,height:15,fill:'#f28c28',class:'gxr',style:`--d:${dl+.1}s`});
+    el(s,'text',{x:X(r[2])+5,y:y+12,class:'fade',style:`--d:${dl+.7}s;font-weight:700;fill:#1b2559`},r[2]);
+    el(s,'text',{x:X(r[1])-5,y:y+28,'text-anchor':'end',class:'fade',style:`--d:${dl+.7}s;font-weight:700;fill:#c25e00`},r[1]);
+  });
+  [['#f28c28','Downside'],['#3d6b9e','Upside']].forEach((l,i)=>{const x=260+i*110;el(s,'rect',{x,y:336,width:12,height:12,fill:l[0]});el(s,'text',{x:x+18,y:346,style:'font-size:12.5px;fill:#1b2559;font-weight:600'},l[1]);});
+})();
+// halftone sphere
+(function(){const s=document.querySelector('.halftone');if(!s)return;
+  const C=330,R=290;for(let y=10;y<620;y+=17)for(let x=10;x<620;x+=17){const dx=x-C,dy=y-C,d=Math.hypot(dx,dy);if(d>R)continue;
+    const lit=Math.max(0,1-Math.hypot(dx+120,dy+120)/(R*1.6));const r=1.2+ (d/R)*4.2*(1-lit*.6);
+    el(s,'circle',{cx:x,cy:y,r:r.toFixed(2),fill:'#6f96ee',style:`animation-delay:${(-(x+y)/220).toFixed(2)}s`});}
+})();
+
+/* Imported copy chart builders */
+// stacked bar
+// J-curve
+// tornado
+// halftone sphere
+
+/* ---------- count-up ---------- */
+function fmt(v,dec){return dec>0?v.toFixed(dec):Math.round(v).toLocaleString('en-US');}
+function countUp(s){return; /* count-up animation disabled: numbers show their final value */
+  s.querySelectorAll('[data-count]').forEach(e=>{
+    const t=parseFloat(e.dataset.count),dec=+(e.dataset.dec||0),pre=e.dataset.prefix||'',suf=e.dataset.suffix||'';
+    const host=e.closest('.a');const delay=host?parseFloat(getComputedStyle(host).getPropertyValue('--d'))*1000||0:0;
+    e.textContent=pre+fmt(0,dec)+suf;const t0=performance.now()+delay+150,dur=1300;
+    clearInterval(e._t);
+    (function tick(){const p=Math.min(1,Math.max(0,(performance.now()-t0)/dur));const v=t*(1-Math.pow(1-p,3));e.textContent=pre+fmt(v,dec)+suf;if(p<1)e._raf=requestAnimationFrame(tick);})();
+  });
+}
+
+/* ---------- navigation ---------- */
+const prog=document.getElementById('progress'),cnt=document.getElementById('cnt'),menu=document.getElementById('menu');
+menu.innerHTML=slides.map((s,i)=>`<a href="#${i+1}" data-i="${i}"><span>${i+1}</span>${s.dataset.title||''}</a>`).join('');
+function go(n,instant){
+  n=Math.max(0,Math.min(N-1,n));
+  slides.forEach((s,i)=>{s.classList.toggle('past',i<n);});
+  const prev=cur;slides[cur].classList.remove('active');slides[cur].dispatchEvent(new Event('leave'));
+  cur=n;const s=slides[cur];
+  void s.offsetWidth; s.classList.add('active');s.dispatchEvent(new CustomEvent('enter',{detail:{back:cur<prev}}));
+  prog.style.width=((cur+1)/N*100)+'%';
+  cnt.textContent=(cur+1)+' / '+N;
+  menu.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('cur',i===cur));
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fit(){const ar=innerWidth/innerHeight;let W=1600,H=900;if(ar<16/9)H=Math.min(1200,Math.round(1600/ar));else W=Math.min(2400,Math.round(900*ar));stage.style.width=W+'px';stage.style.height=H+'px';const sc=Math.min(innerWidth/W,innerHeight/H);stage.style.transform='translate(-50%,-50%) scale('+sc+')';}
+document.addEventListener('fullscreenchange',()=>setTimeout(fit,50));
+addEventListener('resize',fit);fit();
+document.addEventListener('keydown',e=>{
+  if(ov.classList.contains('open')&&e.key!=='Escape'&&e.key!=='o'&&e.key!=='O')return;
+  if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){e.preventDefault();nav(1);}
+  else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(e.key)){e.preventDefault();nav(-1);}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+  else if(e.key==='f'||e.key==='F')toggleFs();
+  else if(e.key==='g'||e.key==='G'||e.key==='m')menu.classList.toggle('open');
+  else if(e.key==='o'||e.key==='O')toggleOv();
+  else if(e.key==='n'||e.key==='N')toggleNotes();
+  else if(e.key==='Escape'&&nPane.classList.contains('open'))toggleNotes();
+  else if(e.key==='Escape'){if(menu.classList.contains('open')||ov.classList.contains('open')){menu.classList.remove('open');ov.classList.remove('open');}else if(slides[cur]._esc)slides[cur]._esc();}
+});
+function nav(dir){const h=slides[cur]._step;if(h&&h(dir))return;go(cur+dir);}
+document.getElementById('bNext').onclick=()=>nav(1);
+stage.addEventListener('click',e=>{if(e.target.closest('button,a,input,.dstep,.aph,.dplay,.gov'))return;if(window.getSelection&&String(window.getSelection()).length)return;nav(1);});
+document.getElementById('bPrev').onclick=()=>nav(-1);
+cnt.onclick=()=>menu.classList.toggle('open');
+menu.onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(+a.dataset.i);menu.classList.remove('open');}};
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+document.getElementById('bFs').onclick=toggleFs;
+/* ---------- speaker notes: N or the notes button opens a presenter window; text lives in speaker-notes.js ---------- */
+const NOTES_CSS=`*{box-sizing:border-box;margin:0}body{font:16px/1.5 Inter,system-ui,sans-serif;background:#0f1630;color:#e8ecf8;padding:18px 22px}
+.nt-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.nt-top b{font-size:13px;color:#8ea0d6;letter-spacing:.08em}
+.nt-top h1{font-size:22px;line-height:1.25;flex-basis:100%;color:#fff}.nt-sp{flex:1}
+.nt-chip{font-size:12.5px;background:#1d2850;border-radius:999px;padding:3px 10px;color:#c9d3f2}.nt-chip.t{font-variant-numeric:tabular-nums}
+button{font:600 13px Inter,system-ui,sans-serif;border:0;border-radius:9px;padding:7px 12px;background:#24305e;color:#fff;cursor:pointer}button:hover{background:#34437d}
+h2{font-size:12px;letter-spacing:.14em;color:#f28c28;margin:14px 0 6px}ol,ul{padding-left:20px}li{margin:6px 0}
+ol li{font-size:18px;line-height:1.45;color:#fff}ul li{color:#c9d3f2}
+.ck{display:inline-block;font:800 11px/1 Inter,system-ui;background:#f28c28;color:#1b2559;border-radius:6px;padding:4px 6px;margin-right:6px;vertical-align:2px}
+.nt-next{margin-top:16px;padding-top:10px;border-top:1px solid #26315c;color:#8ea0d6;font-size:14px}.nt-next b{color:#e8ecf8}
+.nt-warn{background:#3a2a12;border:1px solid #f28c28;border-radius:10px;padding:10px 12px;font-size:14px;color:#ffe2b8;margin-bottom:10px}.nt-warn code{color:#fff}`;
+let notes=null,notesSrc='',nWin=null,nT0=Date.now();
+const nPane=document.createElement('div');nPane.id='notesPane';document.body.appendChild(nPane);
+const nBtn=document.getElementById('bNotes');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nMap=()=>{const m={};((notes&&notes.slides)||[]).forEach(x=>{m[x.title]=x;});return m;};
+function loadNotes(){
+  /* speaker-notes.js next to the deck wins (a <script> tag can read it even from file://);
+     without it, use the copy embedded in this file, so the HTML works on its own */
+  const old=document.getElementById('notesJs');if(old)old.remove();
+  const emb=window.SPEAKER_NOTES_EMBEDDED||null;
+  const sc=document.createElement('script');sc.id='notesJs';sc.src='../prep/speaker-notes.js?t='+Date.now();
+  sc.onload=()=>{notes=window.SPEAKER_NOTES||emb;notesSrc=window.SPEAKER_NOTES?'file':(emb?'bad-emb':'bad');renderNotes();};
+  sc.onerror=()=>{notes=emb;notesSrc=emb?'embedded':'missing';renderNotes();};
+  window.SPEAKER_NOTES=null;document.head.appendChild(sc);
+  if(!notes&&emb){notes=emb;notesSrc='embedded';renderNotes();}}
+function notesHTML(){
+  const s=slides[cur],t=s.dataset.title||'',x=nMap()[t],nx=slides[cur+1],m=Math.floor((Date.now()-nT0)/60000),sec=Math.floor((Date.now()-nT0)/1000)%60;
+  let h=`<div class="nt-top"><b>SLIDE ${cur+1} / ${N}</b>${x&&x.minutes?`<span class="nt-chip">~${x.minutes} min</span>`:''}<span class="nt-chip t" id="ntT">${m}:${String(sec).padStart(2,'0')}</span><span class="nt-sp"></span>
+    <button data-a="prev">‹ Back</button><button data-a="next">Next ›</button><button data-a="reload" title="Read speaker-notes.js again">Reload</button><button data-a="timer">Reset timer</button>${nWin&&!nWin.closed?'':'<button data-a="pop" title="Open in a separate window, e.g. on your laptop screen">Pop out</button><button data-a="close" title="Close (N or Esc)">✕</button>'}<h1>${esc(t)}</h1></div>`;
+  if(notesSrc==='missing')h+=`<div class="nt-warn">Can't find <code>../prep/speaker-notes.js</code>. Keep the slide and prep folders side by side.</div>`;
+  else if(notesSrc==='bad')h+=`<div class="nt-warn"><code>speaker-notes.js</code> has a typo (often a missing or extra comma or quote). Fix it and press Reload.</div>`;
+  else if(notesSrc==='bad-emb')h+=`<div class="nt-warn"><code>speaker-notes.js</code> has a typo (often a missing or extra comma or quote), so these are the notes saved inside the deck. Fix the file and press Reload.</div>`;
+  if(x){const say=(x.say||[]).map(l=>`<li>${esc(l).replace(/\[click\]\s*/g,'<span class="ck">CLICK</span>')}</li>`).join('');
+    h+=`<h2>SAY</h2><ol>${say}</ol>`+((x.how||[]).length?`<h2>HOW TO PRESENT</h2><ul>${x.how.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'');}
+  else if(notes)h+=`<h2>SAY</h2><ul><li>No notes for “${esc(t)}” yet. Add an entry with this exact title to speaker-notes.js.</li></ul>`;
+  h+=`<div class="nt-next">Next: <b>${nx?esc(nx.dataset.title||''):'(end of deck)'}</b></div>`;
+  return h;}
+function renderNotes(){
+  const live=nWin&&!nWin.closed;nBtn.classList.toggle('on',live||nPane.classList.contains('open'));
+  if(live)nWin.document.body.innerHTML=notesHTML();
+  if(nPane._sh&&nPane.classList.contains('open'))nPane._sh.querySelector('.nt-in').innerHTML=notesHTML();}
+function notesAct(e,doc){const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='prev')nav(-1);else if(a==='next')nav(1);else if(a==='reload')loadNotes();else if(a==='timer'){nT0=Date.now();renderNotes();}else if(a==='pop')popOut();else if(a==='close')toggleNotes();
+}
+function openPane(){
+  if(!nPane._sh){const sh=nPane.attachShadow({mode:'open'});
+    sh.innerHTML=`<style>${NOTES_CSS.replace('body{','.nt-in{')}.nt-in{min-height:100%}.nt-top{cursor:move}<\/style><div class="nt-in"></div>`;
+    sh.addEventListener('click',e=>notesAct(e,sh));
+    /* drag the panel by its top bar */
+    sh.addEventListener('mousedown',e=>{if(!e.target.closest('.nt-top')||e.target.closest('button'))return;e.preventDefault();
+      const r=nPane.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
+      const mv=ev=>{nPane.style.left=Math.max(0,Math.min(innerWidth-80,ev.clientX-dx))+'px';nPane.style.top=Math.max(0,Math.min(innerHeight-60,ev.clientY-dy))+'px';nPane.style.bottom='auto';};
+      const up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);};addEventListener('mousemove',mv);addEventListener('mouseup',up);});
+    nPane._sh=sh;}
+  nPane.classList.add('open');}
+function popOut(){
+  nWin=window.open('','aboutme-notes','width=760,height=860');if(!nWin)return;
+  nPane.classList.remove('open');
+  nWin.document.open();nWin.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Speaker notes · About me</title><style>${NOTES_CSS}<\/style><\/head><body><\/body><\/html>`);nWin.document.close();
+  nWin.document.addEventListener('click',e=>notesAct(e,nWin.document));
+  nWin.document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();nav(1);}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();nav(-1);}});
+  nWin.addEventListener('beforeunload',()=>setTimeout(renderNotes,50));
+  renderNotes();}
+function toggleNotes(){
+  if(nWin&&!nWin.closed){nWin.close();nWin=null;renderNotes();return;}
+  if(nPane.classList.contains('open')){nPane.classList.remove('open');renderNotes();return;}
+  nT0=Date.now();openPane();loadNotes();}
+nBtn.onclick=toggleNotes;
+slides.forEach(s=>s.addEventListener('enter',()=>{if((nWin&&!nWin.closed)||nPane.classList.contains('open'))renderNotes();}));
+setInterval(()=>{const d=nWin&&!nWin.closed?nWin.document:nPane._sh;const el=d&&d.getElementById('ntT');if(el){const t=Math.floor((Date.now()-nT0)/1000);el.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}},1000);
+/* appendix divider: list the appendix slides that follow it */
+(function(){const d=document.querySelector('.s-div');if(!d)return;const i=slides.indexOf(d);
+  d.querySelector('ol').innerHTML=slides.slice(i+1).map(s=>{const t=s.dataset.title||'',m=t.match(/^(A\d+)\s+(.*)$/);return m?`<li><b>${m[1]}</b>${m[2]}</li>`:`<li><b>·</b>${t}</li>`;}).join('');})();
+/* all-slides overview */
+const ov=document.getElementById('ov'),ovg=ov.querySelector('.ovg');
+function buildOv(){
+  ovg.innerHTML='';
+  slides.forEach((s,i)=>{
+    if(s.classList.contains('s-div')){const sp=document.createElement('div');sp.className='ovsep';sp.textContent=s.dataset.title||'Section';ovg.appendChild(sp);}
+    const t=document.createElement('div');t.className='ovt'+(i===cur?' cur':'');t.dataset.i=i;
+    const fr=document.createElement('div');fr.className='fr';const inner=document.createElement('div');
+    const c=s.cloneNode(true);c.classList.remove('past');c.classList.add('active');c.removeAttribute('id');
+    inner.appendChild(c);fr.appendChild(inner);
+    const cap=document.createElement('div');cap.className='cap';cap.innerHTML=`<span>${i+1}</span>${s.dataset.title||''}`;
+    t.appendChild(fr);t.appendChild(cap);ovg.appendChild(t);
+  });
+  sizeOv();
+}
+function sizeOv(){ovg.querySelectorAll('.fr').forEach(fr=>{fr.firstChild.style.transform='scale('+(fr.clientWidth/1600)+')';});}
+function toggleOv(){if(ov.classList.toggle('open')){menu.classList.remove('open');buildOv();const c=ovg.querySelector('.cur');c&&c.scrollIntoView({block:'center'});}else ovg.innerHTML='';}
+document.getElementById('bOv').onclick=toggleOv;
+document.getElementById('ovX').onclick=toggleOv;
+ovg.onclick=e=>{const t=e.target.closest('.ovt');if(!t)return;go(+t.dataset.i,true);toggleOv();};
+addEventListener('resize',()=>{if(ov.classList.contains('open'))sizeOv();});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)nav(dx<0?1:-1);tx=null;});
+let idle;addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),2500);});
+document.querySelectorAll('.s-demo').forEach(function(s){
+  const phones=[...s.querySelectorAll('.aph')],cards=[...s.querySelectorAll('.dstep')];let i=0,timers=[];const last=cards.length-1;
+  const isStatic=()=>document.documentElement.classList.contains('static');
+  const XS=[0,265,455,600],SC=[1,.78,.62,.5],OP=[1,.85,.5,0];
+  function layout(){phones.forEach((p,k)=>{const d=k-i,a=Math.min(3,Math.abs(d)),sg=Math.sign(d);p.style.transform=`translateX(${sg*XS[a]}px) scale(${SC[a]})`;p.style.opacity=OP[a];p.style.zIndex=10-a;});}
+  function typeIn(p){timers.forEach(clearTimeout);timers=[];
+    s.querySelectorAll('[data-type]').forEach(el=>{el.textContent=el.dataset.type;});
+    if(isStatic())return;
+    p.querySelectorAll('[data-type]').forEach(el=>{const full=el.dataset.type,at=+el.dataset.at||0;el.textContent='';
+      for(let c=1;c<=full.length;c++)timers.push(setTimeout(()=>{el.textContent=full.slice(0,c);},at+c*24));});}
+  function show(n){i=Math.max(0,Math.min(last,n));
+    phones.forEach((e,k)=>e.classList.remove('on'));void s.offsetWidth;phones[i].classList.add('on');
+    cards.forEach((e,k)=>{e.classList.toggle('on',k===i);e.classList.toggle('done',k<i);});layout();typeIn(phones[i]);}
+  s._step=dir=>{const n=i+dir;if(n<0||n>last)return false;show(n);return true;};
+  s.addEventListener('enter',e=>{const q=+new URLSearchParams(location.search).get('step');show(q?q-1:(e.detail&&e.detail.back?last:0));});
+  s.addEventListener('leave',()=>{timers.forEach(clearTimeout);timers=[];});
+  cards.forEach((c,k)=>c.addEventListener('click',()=>show(k)));
+  phones.forEach((p,k)=>p.addEventListener('click',()=>{if(k!==i)show(k);}));
+  layout();
+});
+/* ---------- click-to-reveal boxes ---------- */
+const R='.bd>.row.f1>';
+const FRAGS={
+ "Where I work":[".s-cw .cw-me"],
+ "Tops AI chatbot":[".s-tb .tb-team"],
+ "What stands out":[".hc.c2", ".hc.c3", ".hc.c4"],
+ "Community impact":[".s-imp .cc:not(.home)"],
+ "How I work":[".k2", ".k3", ".k4", ".k5", ".prin"]
+};
+const isStatic=()=>document.documentElement.classList.contains('static');
+slides.forEach(s=>{const cfg=(FRAGS[s.dataset.title]||[]).filter(sel=>s.querySelector(sel));if(!cfg.length||s._step)return;
+  cfg.forEach((sel,k)=>s.querySelectorAll(sel).forEach(el=>{if(!el.dataset.f)el.dataset.f=k+1;}));
+  const n=cfg.length;let st=n;
+  /* never open on an empty body: if nothing in .bd shows without a click, start with the first box visible */
+  const bd=s.querySelector('.bd')||s,free=el=>!el.closest('[data-f]');
+  const tw=document.createTreeWalker(bd,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.textContent.trim()?1:3});
+  let has=false;for(let t;(t=tw.nextNode());)if(free(t.parentElement)){has=true;break;}
+  if(!has)has=[...bd.querySelectorAll('svg,img,canvas,i[data-lucide]')].some(free);
+  const lo=has?0:1;s._lo=lo;
+  const set=v=>{st=v;s.querySelectorAll('[data-f]').forEach(el=>{el.classList.toggle('fh',+el.dataset.f>st);if(+el.dataset.f>st)el.classList.remove('fin');});};
+  s._step=dir=>{if(isStatic())return false;const v=st+dir;if(v<lo||v>n)return false;set(v);
+    if(dir>0)s.querySelectorAll('[data-f="'+v+'"]').forEach(el=>{el.classList.remove('fin');void el.offsetWidth;el.classList.add('fin');});return true;};
+  s.addEventListener('enter',e=>set(isStatic()||(e.detail&&e.detail.back)?n:lo));
+});
+/* ---------- partner studio: everything shows on entry; clicks highlight A, then B, then the journey ---------- */
+(function(){const s=slides.find(x=>x.dataset.title==='Next 3: partners');if(!s)return;
+  const tag=(sel,z)=>s.querySelectorAll(sel).forEach(el=>el.dataset.z=z);
+  tag('.qja, .qps .qzA, .qst>.qa','a');tag('.qjb, .qps .qkt, .qps .qlc, .qps .qrc, .qps .qtb, .qst>.qb','b');
+  tag('.qps .qsbn, .qps .qtp','n');
+  tag('.qjj>b','j');
+  const M=['','hl-a','hl-b','hl-j'],n=M.length-1;let st=0;
+  const set=v=>{st=v;M.forEach(c=>c&&s.classList.remove(c));if(M[v])s.classList.add(M[v]);};
+  s._step=dir=>{if(isStatic())return false;const v=st+dir;if(v<0||v>n)return false;set(v);return true;};
+  s.addEventListener('enter',e=>{const q=+new URLSearchParams(location.search).get('step');set(isStatic()?0:q?Math.min(q,n):(e.detail&&e.detail.back)?n:0);});
+})();
+/* ---------- as-is: each click highlights one root cause and the parts of the diagram it breaks ---------- */
+(function(){const s=slides.find(x=>x.dataset.title==="Today's systems");if(!s)return;
+  const w=s.querySelector('.gwrap'),ks=[...w.querySelectorAll('[data-k]')],dim=[...w.querySelectorAll('.ga,.gn.big')],cards=[...w.querySelectorAll('.pc')],n=cards.length;let st=0;
+  function set(v){st=v;w.classList.toggle('hl',v>0);
+    ks.forEach(el=>{const on=v>0&&el.dataset.k.split(' ').includes(String(v));el.classList.toggle('k-on',on);el.classList.toggle('k-dim',v>0&&!on);});
+    dim.forEach(el=>{if(!el.dataset.k)el.classList.toggle('k-dim',v>0);});}
+  cards.forEach((c,k)=>c.addEventListener('click',e=>{e.stopPropagation();if(isStatic())return;set(st===k+1?0:k+1);}));
+  s._step=dir=>{if(isStatic())return false;const v=st+dir;if(v<0||v>n)return false;set(v);return true;};
+  s.addEventListener('enter',e=>{const q=+new URLSearchParams(location.search).get('step');set(isStatic()?0:q?Math.min(q,n):(e.detail&&e.detail.back)?n:0);});
+})();
+/* ---------- trust by design: each click picks one "why" card and lights up the parts that deliver it ---------- */
+(function(){const s=slides.find(x=>x.dataset.title==='Safety controls: architecture detail');if(!s)return;
+  const tw=s.querySelector('.tw'),ws=[...s.querySelectorAll('.why .w')],n=ws.length;
+  const items=[...s.querySelectorAll('.per>*, .obs>*, .tw>.col>*, .gc>div:not(.per):not(.obs):not(.cap)')];
+  const C={o:'#f28c28',g:'#1e9e5a',r:'#e5484d'};let st=0;
+  const has=(el,k)=>(el.dataset.w||'').split(' ').includes(String(k));
+  function set(v){st=v;tw.classList.toggle('hl',v>0);
+    const col=v?(ws[v-1].classList.contains('o')?C.o:ws[v-1].classList.contains('g')?C.g:ws[v-1].classList.contains('r')?C.r:'#3b78e7'):'#3b78e7';tw.style.setProperty('--hc',col);
+    ws.forEach((w,k)=>{w.classList.toggle('t-on',k===v-1);w.classList.toggle('t-dim',v>0&&k!==v-1);});
+    items.forEach(el=>{const own=v&&has(el,v),kids=v?[...el.querySelectorAll('[data-w]')].filter(c=>has(c,v)):[];
+      const par=!own&&kids.length>0;el.classList.toggle('t-on',own);el.classList.toggle('t-par',par);el.classList.toggle('t-dim',v>0&&!own&&!par);
+      el.querySelectorAll(':scope>.tl2').forEach(t=>{const o=par&&has(t,v);t.classList.toggle('t-on',o);t.classList.toggle('t-dim',par&&!o);});
+      if(!par)el.querySelectorAll(':scope>.tl2').forEach(t=>{t.classList.remove('t-on');if(!v||own)t.classList.remove('t-dim');});});}
+  ws.forEach((w,k)=>w.addEventListener('click',e=>{e.stopPropagation();if(isStatic())return;set(st===k+1?0:k+1);}));
+  s._step=dir=>{if(isStatic())return false;const v=st+dir;if(v<0||v>n)return false;set(v);return true;};
+  s.addEventListener('enter',e=>{const q=+new URLSearchParams(location.search).get('step');set(isStatic()?0:q?Math.min(q,n):(e.detail&&e.detail.back)?n:0);});
+})();
+/* ---------- performance monitoring: overview, then one dashboard view per topic ---------- */
+(function(){const s=slides.find(x=>x.dataset.title==='How we track results');if(!s)return;
+  const qs=[...s.querySelectorAll('.q')],vs=[...s.querySelectorAll('.vw')],ql=s.querySelector('.ql'),vn=s.querySelector('.vn');
+  const n=qs.length;let st=0;const tg=s.querySelector('.tgx');
+  const T=[
+   [['sun','Search latency, p95 end to end','&lt; 2 s'],['shield-check','Groundedness','≥ 95%'],['server','Legacy peak QPS (OMS / ERP)','≤ 400 (of 500)'],['coins','AI cost per session','≤ $0.06 cap']],
+   [['sun','Assistant availability','99.9% / 30 days'],['server','Legacy peak QPS (OMS / ERP)','≤ 400 (of 500)']],
+   [['coins','Ticket deflection (addressable)','≥ 40% (base case)'],['coins','AHT, human-handled tickets','≤ 11.5 min (from 14)'],['shield-check','Approval SLA, refunds over $100','95% &lt; 4 business h'],['shield-check','Unauthorized refunds','0']],
+   [['sun','CSAT (assistant + service)','≥ baseline + 5 pts'],['shield-check','Groundedness / faithfulness','≥ 95%']],
+   [['shield-check','Hallucination rate (price, stock, policy)','&lt; 0.5% of sampled'],['shield-check','PII / PCI leak incidents','0']],
+   [['sun','Search latency, p95 end to end','&lt; 2 s'],['server','Stock copy freshness, CDC lag p95','&lt; 60 s']],
+   [['coins','AI cost per session','≤ $0.06 cap ($0.045 plan)'],['coins','Ticket deflection (addressable)','≥ 40% (base case)']]];
+  function set(v){st=v;vs.forEach((w,k)=>w.classList.toggle('on',k===v));ql.classList.toggle('sel',v>0);
+    qs.forEach((q,k)=>q.classList.toggle('on',k===v-1));
+    vn.textContent=v?v+' · '+qs[v-1].querySelector('b').textContent:'Overview';vn.classList.toggle('p',v>4);
+    tg.classList.toggle('p',v>4);tg.innerHTML='<div class="tl">Targets<b>'+(v?qs[v-1].querySelector('b').textContent:'Headline')+'</b></div>'+T[v].map(t=>'<div class="tc"><span><i data-lucide="'+t[0]+'"></i>'+t[1]+'</span><b>'+t[2]+'</b></div>').join('');
+    if(window.lucide)lucide.createIcons();}
+  qs.forEach((q,k)=>q.addEventListener('click',e=>{e.stopPropagation();if(isStatic())return;set(st===k+1?0:k+1);}));
+  s._step=dir=>{if(isStatic())return false;const v=st+dir;if(v<0||v>n)return false;set(v);return true;};
+  s.addEventListener('enter',e=>{const q=+new URLSearchParams(location.search).get('step');set(isStatic()?0:q?Math.min(q,n):(e.detail&&e.detail.back)?n:0);});
+})();
+/* ---------- architecture: overview overlay, then zoom layer by layer ---------- */
+(function(){const s=slides.find(x=>x.dataset.title==='How the system fits together');if(!s)return;
+  const W=1504,H=720,wrap=s.querySelector('.gwrap'),box=s.querySelector('.govs'),cap=s.querySelector('.gcap');
+  const L=[
+   {t:'User Experience',d:'Shoppers on web and mobile',r:[0,0,176,462],c:'rgba(52,168,83,.82)',c2:'#137333'},
+   {t:'Edge & API',d:'Load balancing, WAF, quotas, customer auth',r:[212,46,148,416],c:'rgba(26,115,232,.80)',c2:'#1a56c4'},
+   {t:'Backend for front end',d:'Runs on Cloud Run: signs the customer in, adds their context, serves the app and streams replies, formats answers for web and app; drops spam and off-topic noise, and plain keyword searches go straight to search and skip the AI',r:[372,46,140,416],c:'rgba(0,121,107,.82)',c2:'#00695c'},
+   {t:'AI Agent Runtime',d:'Model Armor screens every prompt and reply around Gemini; Gemini 3.8 Live takes voice and text',r:[524,46,352,416],c:'rgba(227,116,0,.80)',c2:'#a05a00'},
+   {t:'Agent Tools',d:'',r:[892,46,386,416],c:'rgba(18,77,170,.80)',c2:'#124daa'},
+   {t:'Internal Legacy',d:'ERP, payments, OMS: reached only through a copy and a capped queue',r:[1326,0,178,462],c:'rgba(217,48,37,.80)',c2:'#b3261e'},
+   {t:'Customer Service',d:'CS agents, Agent Assist, human approvals',r:[0,494,176,226],c:'rgba(142,36,170,.80)',c2:'#7b1fa2'},
+   {t:'Security & Governance',d:'PII masking, perimeter, secrets',r:[212,494,400,212],c:'rgba(27,37,89,.82)',c2:'#1b2559'},
+   {t:'Observability & Analytics',d:'Agent traces, logs, SLOs and evals; KPIs in BigQuery and Looker',r:[624,494,654,212],c:'rgba(103,58,183,.80)',c2:'#5b3cc4'}];
+  const N=L.length,n=N+1;let st=n;
+  box.innerHTML=L.map((l,k)=>`<div class="gov" data-k="${k}" style="left:${l.r[0]}px;top:${l.r[1]}px;width:${l.r[2]}px;height:${l.r[3]}px;--c:${l.c};--c2:${l.c2};--k:${k}"><i><em>${k+1}</em><b>${l.t}</b></i></div>`).join('');
+  const ovs=[...box.children];
+  function zoom(r){if(!r){wrap.style.transform='';return;}const P=18,[x,y,w,h]=r;
+    const sc=Math.max(1,Math.min(2.4,W/(w+2*P),H/(h+2*P)));
+    wrap.style.transform=`translate(${W/2-(x+w/2)*sc}px,${H/2-(y+h/2)*sc}px) scale(${sc})`;}
+  function set(v){st=v;const z=v>=1&&v<=N;
+    box.classList.toggle('zm',z);
+    ovs.forEach((o,k)=>o.classList.toggle('off',v===n||(z&&k===v-1)));
+    zoom(z?L[v-1].r:null);
+    cap.innerHTML=v===0?'Overview<span>Click a layer to zoom in</span>':z?`${v} / ${N} · ${L[v-1].t}`:'';}
+  ovs.forEach((o,k)=>o.addEventListener('click',e=>{e.stopPropagation();if(isStatic())return;set(st===k+1?0:k+1);}));
+  s._step=dir=>{if(isStatic())return false;const v=st+dir;if(v<0||v>n)return false;set(v);return true;};
+  s._esc=()=>{if(!isStatic())set(n);};
+  s.addEventListener('enter',e=>set(isStatic()||(e.detail&&e.detail.back)?n:0));
+})();
+/* ---------- export PDF: main story only (every slide before the Appendix divider) ---------- */
+(function(){const de=document.documentElement,ctrl=document.getElementById('ctrl');
+  const b=document.createElement('button');b.id='bPdf';b.title='Export PDF (main slides, no appendix)';b.innerHTML='<i data-lucide="file-down"></i>';ctrl.appendChild(b);
+  const ai=slides.findIndex(s=>s.dataset.title==='Appendix'),last=ai<0?N:ai;let wasStatic=false,back=0,on=false;
+  function prep(){if(on)return;on=true;wasStatic=de.classList.contains('static');back=cur;de.classList.add('static','printing');
+    slides.forEach((s,i)=>{if(i<last){s.classList.add('active','pr');s.classList.remove('past');s.dispatchEvent(new CustomEvent('enter',{detail:{}}));}});}
+  function done(){if(!on)return;on=false;de.classList.remove('printing');if(!wasStatic)de.classList.remove('static');
+    slides.forEach(s=>s.classList.remove('pr','active'));go(back);fit();}
+  b.onclick=e=>{e.stopPropagation();prep();setTimeout(()=>{window.print();},400);};
+  addEventListener('afterprint',done);
+  if(/[?&]print\b/.test(location.search))addEventListener('load',()=>setTimeout(prep,300));
+})();
+if(window.lucide)lucide.createIcons();
+const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
